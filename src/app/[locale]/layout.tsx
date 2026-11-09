@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: Pick<LocaleLayoutProps, "para
     alternates: {
       canonical: locale === "fr" ? "/fr/" : "/",
       languages: { en: "/", fr: "/fr/" },
+      types: { "application/rss+xml": locale === "fr" ? "/fr/feed.xml" : "/feed.xml" },
     },
     openGraph: {
       type: "website",

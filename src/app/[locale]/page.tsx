@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { rssAlternate } from "@/lib/guide-feed";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { HomePage } from "@/components/home-page";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t("siteTitle"),
     description: t("siteDescription"),
-    alternates: { canonical: route, languages: { en: "/", fr: "/fr/" } },
+    alternates: { canonical: route, languages: { en: "/", fr: "/fr/" }, types: rssAlternate(locale) },
   };
 }
 

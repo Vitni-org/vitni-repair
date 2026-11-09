@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { rssAlternate } from "@/lib/guide-feed";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, BookOpenCheck, ShieldCheck, ShoppingBag, Wrench } from "lucide-react";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return {
     title: t("metaTitle"),
     description: t("description"),
-    alternates: { canonical: url, languages: { en: route, fr: `/fr${route}` } },
+    alternates: { canonical: url, languages: { en: route, fr: `/fr${route}` }, types: rssAlternate(locale) },
     openGraph: { type: "article", title: t("metaTitle"), description: t("description"), url },
   };
 }
@@ -60,7 +61,9 @@ export default async function RepairSafetyPage({ params }: { params: Promise<{ l
 
       <div className="repair-safety-content">
         <section aria-labelledby="safety-how-title">
-          <span aria-hidden="true"><BookOpenCheck /></span>
+          <span aria-hidden="true">
+            <BookOpenCheck />
+          </span>
           <div>
             <h2 id="safety-how-title">{t("howTitle")}</h2>
             <p>{t("howP1")}</p>
@@ -68,7 +71,9 @@ export default async function RepairSafetyPage({ params }: { params: Promise<{ l
           </div>
         </section>
         <section aria-labelledby="safety-stop-title">
-          <span aria-hidden="true"><ShieldCheck /></span>
+          <span aria-hidden="true">
+            <ShieldCheck />
+          </span>
           <div>
             <h2 id="safety-stop-title">{t("stopTitle")}</h2>
             <p>{t("stopP")}</p>
@@ -76,20 +81,28 @@ export default async function RepairSafetyPage({ params }: { params: Promise<{ l
           </div>
         </section>
         <section aria-labelledby="safety-parts-title">
-          <span aria-hidden="true"><ShoppingBag /></span>
+          <span aria-hidden="true">
+            <ShoppingBag />
+          </span>
           <div>
             <h2 id="safety-parts-title">{t("partsTitle")}</h2>
             <p>{t("partsP")}</p>
           </div>
         </section>
         <section aria-labelledby="safety-community-title">
-          <span aria-hidden="true"><Wrench /></span>
+          <span aria-hidden="true">
+            <Wrench />
+          </span>
           <div>
             <h2 id="safety-community-title">{t("communityTitle")}</h2>
             <p>{t("communityP")}</p>
             <div className="repair-safety-actions">
-              <Link className={buttonVariants({ variant: "outline" })} href="/guides/">{t("browse")} <ArrowRight aria-hidden="true" /></Link>
-              <Link className={buttonVariants()} href="/#help">{t("help")} <ArrowRight aria-hidden="true" /></Link>
+              <Link className={buttonVariants({ variant: "outline" })} href="/guides/">
+                {t("browse")} <ArrowRight aria-hidden="true" />
+              </Link>
+              <Link className={buttonVariants()} href="/#help">
+                {t("help")} <ArrowRight aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>

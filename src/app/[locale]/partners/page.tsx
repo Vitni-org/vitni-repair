@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { rssAlternate } from "@/lib/guide-feed";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowRight, MapPin, Package, ShieldCheck, Users, Wrench } from "lucide-react";
@@ -13,13 +14,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: `${t("title")} | Vitni`,
     description: t("intro"),
-    alternates: { canonical: `${prefix}/partners/`, languages: { en: "/partners/", fr: "/fr/partners/" } },
+    alternates: { canonical: `${prefix}/partners/`, languages: { en: "/partners/", fr: "/fr/partners/" }, types: rssAlternate(locale) },
     openGraph: {
       type: "website",
       title: `${t("title")} | Vitni`,
       description: t("intro"),
       url: `${prefix}/partners/`,
-      images: [{ url: "/images/og/repairlens-share.png", width: 1200, height: 630, alt: locale === "fr" ? "Vitni, votre compagnon réparation" : "Vitni, your repair sidekick" }],
+      images: [
+        {
+          url: "/images/og/repairlens-share.png",
+          width: 1200,
+          height: 630,
+          alt: locale === "fr" ? "Vitni, votre compagnon réparation" : "Vitni, your repair sidekick",
+        },
+      ],
     },
     twitter: { card: "summary_large_image", title: `${t("title")} | Vitni`, description: t("intro"), images: ["/images/og/repairlens-share.png"] },
   };
@@ -90,7 +98,9 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
         <div className="partner-opportunity-grid">
           {opportunities.map(({ icon: Icon, title, copy }) => (
             <article className="partner-opportunity" key={title}>
-              <span aria-hidden="true" className="partner-opportunity__icon"><Icon /></span>
+              <span aria-hidden="true" className="partner-opportunity__icon">
+                <Icon />
+              </span>
               <h3>{t(title)}</h3>
               <p>{t(copy)}</p>
             </article>
@@ -106,9 +116,18 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
           <p>{t("partsCopy2")}</p>
         </div>
         <div className="partner-parts-path__steps" aria-label={t("partsApproachLabel")}>
-          <div><span>01</span><p>{t("partStep1")}</p></div>
-          <div><span>02</span><p>{t("partStep2")}</p></div>
-          <div><span>03</span><p>{t("partStep3")}</p></div>
+          <div>
+            <span>01</span>
+            <p>{t("partStep1")}</p>
+          </div>
+          <div>
+            <span>02</span>
+            <p>{t("partStep2")}</p>
+          </div>
+          <div>
+            <span>03</span>
+            <p>{t("partStep3")}</p>
+          </div>
         </div>
       </section>
 
@@ -119,7 +138,10 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
           <p>{t("contactDescription")}</p>
           <div className="partner-contact__callout">
             <MapPin aria-hidden="true" />
-            <div><strong>{t("startingParis")}</strong><span>{t("parisNote")}</span></div>
+            <div>
+              <strong>{t("startingParis")}</strong>
+              <span>{t("parisNote")}</span>
+            </div>
           </div>
         </div>
         <PartnerInquiryForm />

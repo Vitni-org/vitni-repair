@@ -44,7 +44,14 @@ export default async function SharedRepairPage({ params }: { params: Promise<{ l
             <p className="eyebrow">{t("stepsEyebrow")}</p>
             <h2>{t("stepsTitle")}</h2>
           </div>
-          <GuideIllustrations area={sector} canGenerate={Boolean(process.env.OPENAI_API_KEY)} contentLocale={contentLocale} slug="" steps={guide.steps} title={guide.title} />
+          <GuideIllustrations
+            area={sector}
+            canGenerate={Boolean(process.env.OPENAI_API_KEY)}
+            contentLocale={contentLocale}
+            slug=""
+            steps={guide.steps}
+            title={guide.title}
+          />
         </section>
         <aside className="guide-detail-aside">
           <div className="guide-aside-card">
@@ -53,7 +60,9 @@ export default async function SharedRepairPage({ params }: { params: Promise<{ l
             <h2>{t("tools")}</h2>
             <ul>
               {guide.tools.map((tool) => (
-                <li key={tool} lang={contentLocale}>{tool}</li>
+                <li key={tool} lang={contentLocale}>
+                  {tool}
+                </li>
               ))}
             </ul>
           </div>

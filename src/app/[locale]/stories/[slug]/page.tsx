@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { rssAlternate } from "@/lib/guide-feed";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowRight, ShieldCheck, Wrench } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getStory, getStoryEntries } from "@/lib/content";
-import { createBreadcrumbList, serializeJsonLd } from "@/lib/structured-data";
+import { createBreadcrumbList, createOrganization, serializeJsonLd } from "@/lib/structured-data";
 
 export async function generateStaticParams() {
   return getStoryEntries().map(({ id }) => ({ slug: id }));
@@ -22,7 +23,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title,
     description,
-    alternates: { canonical: `${prefix}/stories/${slug}/`, languages: { en: `/stories/${slug}/`, fr: `/fr/stories/${slug}/` } },
+    alternates: {
+      canonical: `${prefix}/stories/${slug}/`,
+      languages: { en: `/stories/${slug}/`, fr: `/fr/stories/${slug}/` },
+      types: rssAlternate(locale),
+    },
     openGraph: { type: "article", url: `${prefix}/stories/${slug}/`, title, description, images: [{ url: story.image, alt: story.alt }] },
     twitter: { card: "summary_large_image", title, description, images: [story.image] },
   };
@@ -47,7 +52,9 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
         image: `${origin}${story.image}`,
         url: `${origin}${prefix}/stories/${slug}/`,
         inLanguage: locale,
+        author: { "@id": `${origin}/#organization` },
       },
+      createOrganization(origin, locale),
       createBreadcrumbList(origin, [
         { name: common("home"), path: `${prefix}/` },
         { name: detail("repairLibrary"), path: `${prefix}/guides/` },
@@ -59,8 +66,10 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
     <main className="detail-page story-page" id="content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <nav aria-label={detail("breadcrumb")} className="breadcrumb">
-        <Link href="/">{common("home")}</Link><span aria-hidden="true">/</span>
-        <Link href="/guides/">{detail("repairLibrary")}</Link><span aria-hidden="true">/</span>
+        <Link href="/">{common("home")}</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/guides/">{detail("repairLibrary")}</Link>
+        <span aria-hidden="true">/</span>
         <span aria-current="page">{story.title}</span>
       </nav>
       <section className="story-hero">
@@ -85,18 +94,29 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
             {story.steps.map(([title, detail], index) => (
               <li key={title}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
-                <div><h3>{title}</h3><p>{detail}</p></div>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </div>
               </li>
             ))}
           </ol>
         </section>
         <aside className="guide-detail-aside">
           <div className="guide-aside-card">
-            <h2><Wrench aria-hidden="true" /> {t("tools")}</h2>
-            <ul>{story.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+            <h2>
+              <Wrench aria-hidden="true" /> {t("tools")}
+            </h2>
+            <ul>
+              {story.tools.map((tool) => (
+                <li key={tool}>{tool}</li>
+              ))}
+            </ul>
           </div>
           <div className="guide-aside-card safety-note">
-            <h2><ShieldCheck aria-hidden="true" /> {t("safety")}</h2>
+            <h2>
+              <ShieldCheck aria-hidden="true" /> {t("safety")}
+            </h2>
             <p>{story.safety}</p>
           </div>
         </aside>
@@ -107,7 +127,9 @@ export default async function StoryDetailPage({ params }: { params: Promise<{ lo
           <h2>{t("ctaTitle")}</h2>
           <p>{t("ctaDescription")}</p>
         </div>
-        <Link href="/#diagnose">{t("cta")} <ArrowRight aria-hidden="true" /></Link>
+        <Link href="/#diagnose">
+          {t("cta")} <ArrowRight aria-hidden="true" />
+        </Link>
       </section>
     </main>
   );

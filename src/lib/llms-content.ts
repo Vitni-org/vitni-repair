@@ -32,9 +32,17 @@ export async function createLlmsIndex(locale: Locale = "en", full = false) {
 
   if (!full) {
     const guideLinks = guides.map((guide) => `- [${guide.title}](${basePath(`/guides/${guide.slug}/`)}): ${guide.desc}`).join("\n");
-    const storyLinks = stories.map((story) => `- [${french ? "Exemple illustratif" : "Illustrative scenario"}: ${story.title}](${basePath(`/stories/${story.id}/`)}): ${story.situation}`).join("\n");
-    const sectorLinks = sectors.map((sector) => `- [${sector.label}](${basePath(`/guides/sector/${sector.slug}/`)}): ${sector.description}`).join("\n");
-    return french ? `# Vitni
+    const storyLinks = stories
+      .map(
+        (story) =>
+          `- [${french ? "Exemple illustratif" : "Illustrative scenario"}: ${story.title}](${basePath(`/stories/${story.id}/`)}): ${story.situation}`,
+      )
+      .join("\n");
+    const sectorLinks = sectors
+      .map((sector) => `- [${sector.label}](${basePath(`/guides/sector/${sector.slug}/`)}): ${sector.description}`)
+      .join("\n");
+    return french
+      ? `# Vitni
 
 > Vitni aide à comprendre les réparations du quotidien et à trouver une prochaine étape sûre. Décrivez le problème et ajoutez éventuellement une photo pour obtenir un plan illustré.
 
@@ -59,8 +67,9 @@ ${storyLinks}
 Vitni fournit des informations éducatives générales, et non un diagnostic professionnel. Arrêtez-vous et demandez l’aide d’un professionnel pour les réparations électriques, au gaz, structurelles, sous pression ou présentant un autre danger. Les liens vers des vendeurs sont des pistes de recherche ; ils ne confirment ni compatibilité, ni stock, ni recommandation, ni partenariat.
 
 ## Détails lisibles par machine
-Consultez [llms-full.txt](${basePath("/llms-full.txt")}) et [sitemap.xml](${origin}/sitemap.xml) pour les informations détaillées et les pages indexables.
-` : `# Vitni
+Consultez [llms-full.txt](${basePath("/llms-full.txt")}), [sitemap.xml](${origin}/sitemap.xml), le flux [RSS](${basePath("/feed.xml")}) et [robots.txt](${origin}/robots.txt) pour les informations détaillées et les pages indexables.
+`
+      : `# Vitni
 
 > Vitni helps people understand everyday repairs and find safe next steps. Describe an issue and optionally add a photo to get an illustrated repair plan.
 
@@ -85,20 +94,30 @@ ${storyLinks}
 Vitni offers general educational guidance, not a substitute for a qualified technician. Stop and seek professional help for electrical, gas, structural, heavy, pressurized, or otherwise unsafe repairs. Retailer search links are suggestions, not verified matches, stock checks, endorsements, or partnerships.
 
 ## Machine-readable detail
-See [llms-full.txt](${basePath("/llms-full.txt")}) and [sitemap.xml](${origin}/sitemap.xml) for expanded and crawlable content.
+See [llms-full.txt](${basePath("/llms-full.txt")}), [sitemap.xml](${origin}/sitemap.xml), the [RSS feed](${basePath("/feed.xml")}), and [robots.txt](${origin}/robots.txt) for expanded and crawlable content.
 `;
   }
 
-  const guideText = guides.map((guide) => {
-    const steps = guide.steps.map((step, index) => `  ${index + 1}. ${step.title}: ${step.instruction}`).join("\n");
-    return `## ${guide.title}\nURL: ${basePath(`/guides/${guide.slug}/`)}\n${french ? "Secteur" : "Sector"}: ${guide.sector}\n${french ? "Niveau" : "Level"}: ${guide.level}\n${french ? "Durée estimée" : "Estimated time"}: ${guide.time}\n${french ? "Description" : "Description"}: ${guide.desc}\n${french ? "Sécurité" : "Safety"}: ${guide.safetyNotes}\n${french ? "Outils" : "Tools"}: ${guide.tools.join(", ") || (french ? "Aucun indiqué" : "None listed")}\n${french ? "Pièces" : "Parts"}: ${guide.parts.map((part) => [part.name, part.details].filter(Boolean).join(" — ")).join("; ") || (french ? "Aucune indiquée" : "None listed")}\n${french ? "Étapes" : "Steps"}:\n${steps}`;
-  }).join("\n\n");
-  const storyText = stories.map((story) => `## ${french ? "Exemple illustratif" : "Illustrative scenario"}: ${story.title}\nURL: ${basePath(`/stories/${story.id}/`)}\n${story.situation}\n${french ? "Sécurité" : "Safety"}: ${story.safety}\n${french ? "Résultat illustratif" : "Example outcome"}: ${story.outcome}`).join("\n\n");
-  const sectorText = sectors.map((sector) => {
-    const questions = sector.questions.map(({ question, answer }) => `Q: ${question}\nA: ${answer}`).join("\n\n");
-    return `## ${sector.label}\nURL: ${basePath(`/guides/sector/${sector.slug}/`)}\n${sector.description}\n${sector.intro}\n\n${questions}`;
-  }).join("\n\n");
-  return french ? `# Contenu détaillé de Vitni
+  const guideText = guides
+    .map((guide) => {
+      const steps = guide.steps.map((step, index) => `  ${index + 1}. ${step.title}: ${step.instruction}`).join("\n");
+      return `## ${guide.title}\nURL: ${basePath(`/guides/${guide.slug}/`)}\n${french ? "Secteur" : "Sector"}: ${guide.sector}\n${french ? "Niveau" : "Level"}: ${guide.level}\n${french ? "Durée estimée" : "Estimated time"}: ${guide.time}\n${french ? "Description" : "Description"}: ${guide.desc}\n${french ? "Sécurité" : "Safety"}: ${guide.safetyNotes}\n${french ? "Outils" : "Tools"}: ${guide.tools.join(", ") || (french ? "Aucun indiqué" : "None listed")}\n${french ? "Pièces" : "Parts"}: ${guide.parts.map((part) => [part.name, part.details].filter(Boolean).join(" — ")).join("; ") || (french ? "Aucune indiquée" : "None listed")}\n${french ? "Étapes" : "Steps"}:\n${steps}`;
+    })
+    .join("\n\n");
+  const storyText = stories
+    .map(
+      (story) =>
+        `## ${french ? "Exemple illustratif" : "Illustrative scenario"}: ${story.title}\nURL: ${basePath(`/stories/${story.id}/`)}\n${story.situation}\n${french ? "Sécurité" : "Safety"}: ${story.safety}\n${french ? "Résultat illustratif" : "Example outcome"}: ${story.outcome}`,
+    )
+    .join("\n\n");
+  const sectorText = sectors
+    .map((sector) => {
+      const questions = sector.questions.map(({ question, answer }) => `Q: ${question}\nA: ${answer}`).join("\n\n");
+      return `## ${sector.label}\nURL: ${basePath(`/guides/sector/${sector.slug}/`)}\n${sector.description}\n${sector.intro}\n\n${questions}`;
+    })
+    .join("\n\n");
+  return french
+    ? `# Contenu détaillé de Vitni
 
 Guides publics inclus : ${guides.length}. Le plan du site et les pages par secteur donnent accès à d’autres guides indexables.
 
@@ -123,7 +142,8 @@ Les guides de Vitni sont des informations générales et non des inspections, no
 # Exemples illustratifs (pas des témoignages clients)
 
 ${storyText}
-` : `# Vitni expanded content
+`
+    : `# Vitni expanded content
 
 Public guide entries included: ${guides.length}. The sitemap and sector pages expose further crawlable guides.
 

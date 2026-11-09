@@ -20,10 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function CreditsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const [t, common] = await Promise.all([
-    getTranslations({ locale, namespace: "credits" }),
-    getTranslations({ locale, namespace: "common" }),
-  ]);
+  const [t, common] = await Promise.all([getTranslations({ locale, namespace: "credits" }), getTranslations({ locale, namespace: "common" })]);
   const config = getPaddleCreditConfig();
   const enabled = Boolean(config && (await isRepairCreditLedgerReady()));
 
@@ -34,21 +31,22 @@ export default async function CreditsPage({ params }: { params: Promise<{ locale
           <ArrowLeft aria-hidden="true" data-icon="inline-start" /> {common("home")}
         </Link>
         <header className="credits-hero">
-          <p className="eyebrow"><Sparkles aria-hidden="true" /> {t("eyebrow")}</p>
+          <p className="eyebrow">
+            <Sparkles aria-hidden="true" /> {t("eyebrow")}
+          </p>
           <h1 className="hero-title">{t("title")}</h1>
           <p className="credits-hero__intro">{t("intro")}</p>
         </header>
 
-        <PaddleCredits
-          clientToken={config?.clientToken || ""}
-          enabled={enabled}
-          environment={config?.environment || "sandbox"}
-          locale={locale}
-        />
+        <PaddleCredits clientToken={config?.clientToken || ""} enabled={enabled} environment={config?.environment || "sandbox"} locale={locale} />
 
         <div className="credits-policies">
-          <p><CreditCard aria-hidden="true" /> <strong>{t("oneTime")}</strong></p>
-          <p><BookOpen aria-hidden="true" /> {t("freeLibrary")}</p>
+          <p>
+            <CreditCard aria-hidden="true" /> <strong>{t("oneTime")}</strong>
+          </p>
+          <p>
+            <BookOpen aria-hidden="true" /> {t("freeLibrary")}
+          </p>
           <p>{t("walletNote")}</p>
         </div>
 

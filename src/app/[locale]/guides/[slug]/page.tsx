@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { rssAlternate } from "@/lib/guide-feed";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
@@ -13,7 +14,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getGuide, curatedGuidePaths } from "@/lib/guide-repository";
 import { repairSectorByLabel } from "@/lib/repair-sectors";
 import { localizedLevel, localizedSectorLabel } from "@/lib/catalog-localization";
-import { createBreadcrumbList, serializeJsonLd } from "@/lib/structured-data";
+import { createBreadcrumbList, createOrganization, serializeJsonLd } from "@/lib/structured-data";
 
 export const runtime = "nodejs";
 
@@ -32,7 +33,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: t("metaTitle", { title: guide.title }),
     description: guide.desc,
     category: localizedSectorLabel(guide.sector, locale),
-    alternates: { canonical: `${prefix}/guides/${guide.slug}/`, languages: { en: `/guides/${guide.slug}/`, fr: `/fr/guides/${guide.slug}/` } },
+    alternates: {
+      canonical: `${prefix}/guides/${guide.slug}/`,
+      languages: { en: `/guides/${guide.slug}/`, fr: `/fr/guides/${guide.slug}/` },
+      types: rssAlternate(locale),
+    },
     openGraph: {
       type: "article",
       url: `${prefix}/guides/${guide.slug}/`,
@@ -85,11 +90,13 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
           image: imageUrl,
           url: `${origin}${prefix}/guides/${guide.slug}/`,
           inLanguage: guide.contentLocale || locale,
+          author: { "@id": `${origin}/#organization` },
         };
   const jsonLd = serializeJsonLd({
     "@context": "https://schema.org",
     "@graph": [
       guideStructuredData,
+      ...(guide.safety !== "safe_diy" ? [createOrganization(origin, locale)] : []),
       createBreadcrumbList(origin, [
         { name: common("home"), path: `${prefix}/` },
         { name: t("repairLibrary"), path: `${prefix}/guides/` },
@@ -106,7 +113,9 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
         <span aria-hidden="true">/</span>
         <Link href="/guides/">{t("repairLibrary")}</Link>
         <span aria-hidden="true">/</span>
-        <span aria-current="page" lang={contentLocale}>{guide.title}</span>
+        <span aria-current="page" lang={contentLocale}>
+          {guide.title}
+        </span>
       </nav>
       <section className="guide-detail-hero">
         <div className="guide-detail-hero__copy">
@@ -119,7 +128,9 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
             </span>
           </div>
           <h1 lang={contentLocale}>{guide.title}</h1>
-          <p className="guide-detail-hero__desc" lang={contentLocale}>{guide.desc}</p>
+          <p className="guide-detail-hero__desc" lang={contentLocale}>
+            {guide.desc}
+          </p>
           <p className="guide-detail-hero__hint">
             {guide.steps.length > 0 && guide.steps.slice(0, MAX_REPAIR_STEP_ILLUSTRATIONS).every((step) => Boolean(step.image))
               ? t("stepsReady")
@@ -174,12 +185,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
               </ul>
               <div className="parts-sourcing-list">
                 {guide.tools.map((tool) => (
-                  <PartSourcingLinks
-                    area={guide.area}
-                    context="guide_detail"
-                    key={`tool-${tool}`}
-                    part={{ name: tool, details: "" }}
-                  />
+                  <PartSourcingLinks area={guide.area} context="guide_detail" key={`tool-${tool}`} part={{ name: tool, details: "" }} />
                 ))}
               </div>
               {!guide.parts.length ? <PartSourcingNote /> : null}
