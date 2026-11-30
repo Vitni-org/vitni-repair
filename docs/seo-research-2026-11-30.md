@@ -1,0 +1,24 @@
+# Search research and implementation notes — 30 November 2026
+
+## What changed
+
+- Corrected the XML sitemap's `hreflang` alternates to use absolute URLs. Google's [localized page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions) requires fully qualified alternate URLs and reciprocal language sets.
+- Added four English and French decision guides to complement existing repair procedures. Each has a visible specialist source, a matching repair guide link, Article structured data, a canonical URL, and sitemap and `llms.txt` discovery.
+- The previous set of four decision guides remains in the same hub. Eight curated repair procedures now have a source link through their paired decision guides.
+
+## Topic selection
+
+These are **topic demand signals**, not measured Google search volume or ranking forecasts. wikiHow's home repair category was blocked by its robots policy during research, so the source review used specialist repair and manufacturer sites. The site already covered the procedures but lacked a focused answer to the preceding diagnostic question.
+
+| Search question                           | Evidence and source                                                                                                                                                                                                                                                              | Content added beyond the existing procedure                                                       |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Why does a zipper separate after closing? | [iFixit and Patagonia zipper diagnosis](https://www.ifixit.com/Guide/Plastic+Tooth+Zipper+Issue+Diagnosis/19453); their [popular apparel repair collection](https://www.ifixit.com/Guide/Advanced+No-Sew+Zipper+Repair+Techniques/181273) reported 30K views when reviewed       | Distinguishes slider failure from tooth, tape, and bottom fitting damage before suggesting a part |
+| Why is a washing machine not draining?    | [Bosch owner troubleshooting](https://www.bosch-home.com/us/en/c/post-purchase/blt41beeebb78e47278/owner-support/washing-machines/troubleshooting) and [iFixit troubleshooting](https://www.ifixit.com/Troubleshooting/Washing_Machine/Not+Draining/523227) both cover the fault | Starts with model and error code, separates user-accessible checks from service work              |
+| Why does a bike chain skip under load?    | [Park Tool chain wear guide](https://www.parktool.com/en-us/blog/repair-help/when-to-replace-a-chain-on-a-bicycle) identifies repeated skipping as a wear symptom                                                                                                                | Separates a one-off dropped chain from recurring skips and wear measurement                       |
+| Why does a tap drip when closed?          | [Moen DIY guidance](https://www.moen.com/pages/diy) covers cartridge identification by faucet model                                                                                                                                                                              | Separates a spout drip from base and pipe leaks before parts selection                            |
+
+The four earlier source pairs cover repeat bicycle punctures ([Park Tool](https://www.parktool.com/en-us/blog/repair-help/tire-and-tube-removal-and-installation)), torn seams ([iFixit](https://www.ifixit.com/Guide/How+to+Sew+a+Seam+That+Has+Ripped+with+a+Backstitch/171304)), cabinet hinges ([Blum](https://d2.blum.com/services/BEC003/concealedhinges_ep_dok_bus_%24sen-us_%24aof_%24v18.pdf)), and vacuum filters ([Dyson](https://www.dyson.com/support/vacuum-cleaners/cordless/filter-care)).
+
+## Measurement limits
+
+No Search Console, analytics, or AI citation dataset was connected for this change. A sitewide SEO/GEO “score,” traffic lift, rankings, and assistant citation rate cannot be inferred from the code or specialist page views. After deployment, use Search Console to record impressions, clicks, index coverage, and queries for `/guides/` and `/learn/`; compare equivalent periods. Sample target questions across Google and AI assistants several times, recording cited URLs and dates. [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) treats useful indexed content and ordinary SEO fundamentals as the basis for AI visibility, without promising a separate GEO score.

@@ -105,6 +105,12 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
         <section className="learning-answer" aria-labelledby="learning-answer-heading">
           <h2 id="learning-answer-heading">{c.answer}</h2>
           <p>{text.answer}</p>
+          <p className="learning-answer__source">
+            {locale === "fr" ? "Source consultée" : "Source consulted"}:{" "}
+            <a href={guide.source.url} rel="noopener noreferrer" target="_blank">
+              {guide.source.publisher}
+            </a>
+          </p>
         </section>
         <section aria-labelledby="learning-checks-heading">
           <h2 id="learning-checks-heading">{c.steps}</h2>

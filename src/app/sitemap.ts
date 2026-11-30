@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 
 const base = (process.env.PUBLIC_SITE_URL || "https://vitni.cc").replace(/\/$/, "");
 const languages = (path: string) => ({
-  en: path,
-  fr: `/fr${path}`,
-  "x-default": path,
+  en: `${base}${path}`,
+  fr: `${base}/fr${path}`,
+  "x-default": `${base}${path}`,
 });
 const localizedEntries = (path: string, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"], priority: number) => [
   { url: `${base}${path}`, changeFrequency, priority, alternates: { languages: languages(path) } },

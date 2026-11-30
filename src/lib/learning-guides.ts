@@ -298,6 +298,294 @@ export const learningGuides: LearningGuide[] = [
       ],
     },
   },
+  {
+    slug: "zipper-separates-after-closing",
+    relatedGuide: "zipper",
+    source: {
+      title: "Plastic Tooth Zipper Issue Diagnosis",
+      publisher: "iFixit and Patagonia",
+      url: "https://www.ifixit.com/Guide/Plastic+Tooth+Zipper+Issue+Diagnosis/19453",
+    },
+    en: {
+      title: "Why does a zipper separate after I close it?",
+      description: "Check the slider, teeth, and fabric tape before deciding whether a separating zipper needs a new slider or a full repair.",
+      answer:
+        "A zipper that opens behind the slider may have a worn slider, but missing teeth or damaged tape can also stop it closing. Inspect the whole zipper in good light and identify whether it has plastic teeth, metal teeth, or a coil before buying a part. Do not force a jammed slider.",
+      sections: [
+        {
+          heading: "Locate the first point of separation",
+          text: "Close the zipper slowly and note where it first opens. Check for a bent or loose slider, missing teeth, frayed tape, and a damaged bottom box or pin on a separating jacket zipper. A replacement slider helps only when the zipper line is still sound.",
+        },
+        {
+          heading: "Match the zipper type and size",
+          text: "The source guide explains diagnosis for plastic tooth zippers; coil and metal versions differ. Read any marking on the slider and compare the tooth type and size with the replacement. A near match can jam or split the teeth.",
+        },
+        {
+          heading: "Choose a safe next step",
+          text: "If teeth or tape are damaged, ask a tailor or repairer about replacing the zipper line. If only the pull tab is missing and the slider works, the simpler pull replacement guide may be enough. Keep small replacement parts away from young children.",
+        },
+      ],
+      questions: [
+        {
+          question: "Will lubricating the zipper stop it splitting?",
+          answer:
+            "Lubricant may help a sticky, intact zipper move, but it will not replace missing teeth or restore a worn slider. Diagnose the failure first.",
+        },
+        {
+          question: "Do I need to replace the entire zipper?",
+          answer:
+            "Not always. A sound zipper line with a worn slider may need only a matching slider. Damaged teeth, tape, box, or pin may need more extensive repair.",
+        },
+      ],
+    },
+    fr: {
+      title: "Pourquoi ma fermeture éclair s'ouvre-t-elle après fermeture ?",
+      description: "Examinez le curseur, les dents et le ruban avant de choisir entre remplacement du curseur et réparation complète.",
+      answer:
+        "Une fermeture qui s'ouvre derrière le curseur peut avoir un curseur usé, mais des dents manquantes ou un ruban abîmé peuvent aussi empêcher la fermeture. Examinez toute la fermeture à la lumière et identifiez le type de dents ou de spirale avant d'acheter une pièce. Ne forcez pas un curseur bloqué.",
+      sections: [
+        {
+          heading: "Repérer le début de l'ouverture",
+          text: "Fermez lentement et notez où les deux côtés se séparent. Cherchez un curseur tordu ou lâche, des dents manquantes, un ruban effiloché et, sur une veste, un boîtier ou une tige inférieure abîmés. Un curseur neuf ne suffit que si la fermeture elle-même est intacte.",
+        },
+        {
+          heading: "Identifier le type et la taille",
+          text: "La source explique le diagnostic d'une fermeture à dents plastiques ; les modèles à spirale ou à dents métalliques diffèrent. Lisez le marquage éventuel du curseur et comparez le type et la taille. Une pièce presque compatible peut coincer ou séparer les dents.",
+        },
+        {
+          heading: "Choisir la suite",
+          text: "Si les dents ou le ruban sont abîmés, demandez à un retoucheur si la fermeture doit être remplacée. Si seule la tirette manque et que le curseur fonctionne, un remplacement de tirette peut suffire. Gardez les petites pièces hors de portée des jeunes enfants.",
+        },
+      ],
+      questions: [
+        {
+          question: "Un lubrifiant empêchera-t-il la fermeture de s'ouvrir ?",
+          answer:
+            "Il peut aider une fermeture intacte qui accroche, mais ne remplace pas les dents manquantes et ne répare pas un curseur usé. Identifiez d'abord la panne.",
+        },
+        {
+          question: "Faut-il remplacer toute la fermeture ?",
+          answer:
+            "Pas toujours. Une fermeture intacte avec un curseur usé peut demander seulement un curseur compatible. Des dents, un ruban ou des pièces basses abîmés exigent parfois une réparation plus large.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "washing-machine-not-draining",
+    relatedGuide: "washer-not-draining",
+    source: {
+      title: "Washing Machine Not Draining",
+      publisher: "Bosch Home",
+      url: "https://www.bosch-home.com/us/en/c/post-purchase/blt41beeebb78e47278/owner-support/washing-machines/troubleshooting",
+    },
+    en: {
+      title: "Why is my washing machine not draining?",
+      description: "Check the error code, accessible filter, and drain hose before calling for a washing machine repair.",
+      answer:
+        "A blocked user-accessible pump filter or kinked drain hose can stop a washer draining, but a pump or control fault is also possible. Record the error code and use the exact model's manual. Only inspect access points the maker identifies for users; stop if water, electricity, or a seized part makes the check unsafe.",
+      sections: [
+        {
+          heading: "Start with the model and error code",
+          text: "Note the displayed code and whether the machine hums, pauses, or leaves water in the drum. Check the manual for that model rather than assuming all washers have the same filter location or drain procedure.",
+        },
+        {
+          heading: "Check accessible causes",
+          text: "If the manual permits it, inspect the external drain hose for a kink and clean a user-accessible pump filter. Unplug with dry hands and let hot water cool. Use the emergency drain method, tray, and towels specified by the maker before opening a filter.",
+        },
+        {
+          heading: "Stop at the service boundary",
+          text: "Do not remove electrical panels, open a filter against a full drum of water, or force a stuck cap. If the filter is clear but the machine still will not drain, leaks, or reports an electrical fault, contact the manufacturer or an appliance technician.",
+        },
+      ],
+      questions: [
+        {
+          question: "Can I open the pump filter while the drum is full?",
+          answer: "No. Follow the maker's emergency draining instructions first; opening a filter against stored water can flood the area.",
+        },
+        {
+          question: "Does a clean filter rule out a drain fault?",
+          answer: "No. A hose blockage, pump failure, or another fault can still prevent draining. Use the model's troubleshooting path.",
+        },
+      ],
+    },
+    fr: {
+      title: "Pourquoi mon lave-linge ne vidange-t-il plus ?",
+      description: "Vérifiez le code d'erreur, le filtre accessible et le tuyau de vidange avant de demander une réparation.",
+      answer:
+        "Un filtre de pompe accessible bouché ou un tuyau de vidange plié peut empêcher la vidange, mais une panne de pompe ou de commande est aussi possible. Notez le code d'erreur et consultez la notice du modèle exact. Limitez-vous aux accès prévus pour l'utilisateur et arrêtez si l'eau, l'électricité ou une pièce bloquée rend l'opération risquée.",
+      sections: [
+        {
+          heading: "Relever le modèle et le code",
+          text: "Notez le code affiché et observez si la machine bourdonne, s'arrête ou garde de l'eau dans le tambour. Consultez la notice du modèle : l'emplacement du filtre et la méthode de vidange varient.",
+        },
+        {
+          heading: "Vérifier les causes accessibles",
+          text: "Si la notice le permet, recherchez un pli du tuyau extérieur et nettoyez le filtre de pompe accessible. Débranchez avec les mains sèches et laissez refroidir l'eau chaude. Utilisez la méthode de vidange d'urgence, un bac et des serviettes avant d'ouvrir le filtre.",
+        },
+        {
+          heading: "Respecter la limite d'intervention",
+          text: "N'ouvrez pas de panneau électrique ni de filtre devant un tambour plein et ne forcez pas un bouchon coincé. Si le filtre est propre mais que la panne persiste, que l'appareil fuit ou signale un défaut électrique, contactez le fabricant ou un technicien.",
+        },
+      ],
+      questions: [
+        {
+          question: "Peut-on ouvrir le filtre lorsque le tambour est plein ?",
+          answer: "Non. Suivez d'abord la vidange d'urgence de la notice ; ouvrir le filtre avec de l'eau stockée peut inonder la pièce.",
+        },
+        {
+          question: "Un filtre propre exclut-il une panne de vidange ?",
+          answer: "Non. Un tuyau bouché, une pompe défaillante ou une autre panne peut encore empêcher la vidange. Suivez le dépannage du modèle.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "bike-chain-skips-under-load",
+    relatedGuide: "bike-chain-care",
+    source: {
+      title: "When to Replace a Worn Chain",
+      publisher: "Park Tool",
+      url: "https://www.parktool.com/en-us/blog/repair-help/when-to-replace-a-chain-on-a-bicycle",
+    },
+    en: {
+      title: "Why does my bike chain skip under load?",
+      description: "Distinguish a slipped chain from repeated skipping and check chain wear before adjusting a bike drivetrain.",
+      answer:
+        "Repeated skipping when pedalling hard can indicate chain or sprocket wear, poor shifting adjustment, or a damaged drivetrain part. It is different from a chain that fell off once. Stop riding, inspect for visible damage, clean the drivetrain, and measure chain wear with a compatible gauge before choosing a repair.",
+      sections: [
+        {
+          heading: "Describe when it skips",
+          text: "Note whether the chain jumps only in one gear, during a shift, or under pedal pressure. A single dropped chain can often be reseated; recurring skipping points to a problem that needs diagnosis. Do not test it by riding hard in traffic.",
+        },
+        {
+          heading: "Check condition before adjustment",
+          text: "Look for stiff links, bent teeth, damaged chain plates, and heavy dirt. Park Tool recommends checking chain wear with a suitable indicator and using the drivetrain maker's wear limit. Cleaning and lubrication may help a dirty chain, but will not restore worn parts.",
+        },
+        {
+          heading: "Get a mechanic when uncertain",
+          text: "If the chain continues to skip, a derailleur looks bent, or teeth are damaged, keep the bike out of use and ask a bicycle mechanic. A chain replacement may also require checking cassette and chainring wear.",
+        },
+      ],
+      questions: [
+        {
+          question: "Will chain lubricant fix skipping?",
+          answer:
+            "Lubricant can help a dry chain run smoothly, but it cannot correct worn links, sprockets, or a bent derailleur. Diagnose the cause first.",
+        },
+        {
+          question: "Is a slipped chain the same as chain skipping?",
+          answer:
+            "No. A slipped chain has come off a ring or cog. Skipping usually means it remains on the drivetrain but jumps under load or during shifting.",
+        },
+      ],
+    },
+    fr: {
+      title: "Pourquoi ma chaîne de vélo saute-t-elle quand je pédale ?",
+      description: "Distinguez un déraillement ponctuel de sauts répétés et contrôlez l'usure de la transmission.",
+      answer:
+        "Des sauts répétés sous l'effort peuvent venir de l'usure de la chaîne ou des pignons, d'un mauvais réglage ou d'une pièce endommagée. Ce n'est pas la même chose qu'une chaîne tombée une seule fois. Arrêtez de rouler, cherchez les dégâts visibles, nettoyez la transmission et mesurez l'usure avec un outil adapté avant de réparer.",
+      sections: [
+        {
+          heading: "Noter quand la chaîne saute",
+          text: "Repérez si elle saute sur un seul rapport, pendant un changement de vitesse ou sous la pression des pédales. Une chaîne tombée une fois peut parfois se remettre en place ; des sauts répétés demandent un diagnostic. Ne testez pas la panne en roulant fort dans la circulation.",
+        },
+        {
+          heading: "Examiner l'état avant de régler",
+          text: "Cherchez des maillons raides, des dents tordues, des plaques de chaîne abîmées et beaucoup de saleté. Park Tool conseille de mesurer l'usure avec un indicateur adapté et de respecter la limite du fabricant de la transmission. Nettoyer et lubrifier peut aider une chaîne sale, pas une pièce usée.",
+        },
+        {
+          heading: "Faire appel à un mécanicien",
+          text: "Si la chaîne saute toujours, si le dérailleur paraît tordu ou si les dents sont abîmées, n'utilisez plus le vélo et consultez un mécanicien cycle. Un changement de chaîne peut aussi nécessiter l'examen des pignons et plateaux.",
+        },
+      ],
+      questions: [
+        {
+          question: "Un lubrifiant empêchera-t-il les sauts de chaîne ?",
+          answer:
+            "Il peut aider une chaîne sèche à fonctionner, mais ne corrige pas des maillons ou pignons usés ni un dérailleur tordu. Identifiez d'abord la cause.",
+        },
+        {
+          question: "Une chaîne tombée est-elle une chaîne qui saute ?",
+          answer:
+            "Non. Une chaîne tombée a quitté un plateau ou un pignon. Une chaîne qui saute reste sur la transmission mais saute sous l'effort ou lors du passage des vitesses.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "dripping-tap-cartridge-or-washer",
+    relatedGuide: "fix-dripping-tap",
+    source: {
+      title: "DIY Home Improvement with Moen",
+      publisher: "Moen",
+      url: "https://www.moen.com/pages/diy",
+    },
+    en: {
+      title: "Why does my tap drip when it is turned off?",
+      description: "Locate a tap drip, identify the faucet model, and decide whether a cartridge or washer is user-serviceable.",
+      answer:
+        "A drip from the spout after the tap is closed can point to a worn internal sealing part, such as a cartridge or washer. First distinguish a spout drip from water leaking at the base or pipework. Find the exact tap model and maker's service instructions before buying or removing any part.",
+      sections: [
+        {
+          heading: "Locate where the water appears",
+          text: "Dry the tap and watch it while closed. A drip from the spout is different from water at the handle, base, hose, or wall. Pipework leaks need a plumber, especially if water can reach electricity or a cabinet is becoming wet.",
+        },
+        {
+          heading: "Find the model-specific part",
+          text: "Moen advises identifying the faucet model to find its cartridge. Other taps may use a washer or a different assembly. Compare the maker's part number and instructions; appearance alone does not confirm a fit.",
+        },
+        {
+          heading: "Check isolation before service",
+          text: "Only attempt a user-serviceable repair if hot and cold water can be isolated and the maker describes the procedure. If a valve is seized, the tap body is corroded, or water keeps flowing, stop and ask a plumber.",
+        },
+      ],
+      questions: [
+        {
+          question: "Can I buy any cartridge that looks the same?",
+          answer:
+            "No. Use the exact tap model or cartridge code and the maker's compatibility information. Small differences in seals and dimensions matter.",
+        },
+        {
+          question: "Is a leak at the tap base the same fault?",
+          answer:
+            "Not necessarily. Water at the base, hose, or pipe joint can have a different cause and may need a plumber rather than a spout-drip repair.",
+        },
+      ],
+    },
+    fr: {
+      title: "Pourquoi mon robinet goutte-t-il une fois fermé ?",
+      description: "Repérez l'origine de la fuite, identifiez le robinet et vérifiez si la cartouche ou le joint peut être remplacé.",
+      answer:
+        "Une goutte au bec du robinet fermé peut venir d'une pièce d'étanchéité usée, comme une cartouche ou un joint. Distinguez d'abord cette goutte d'une fuite au pied ou sur la tuyauterie. Relevez le modèle exact et consultez la notice de réparation avant d'acheter ou de retirer une pièce.",
+      sections: [
+        {
+          heading: "Repérer l'endroit où l'eau apparaît",
+          text: "Essuyez le robinet puis observez-le fermé. Une goutte au bec diffère d'une fuite à la poignée, au pied, au flexible ou dans le mur. Une fuite de tuyau demande un plombier, surtout si l'eau peut atteindre l'électricité ou mouille un meuble.",
+        },
+        {
+          heading: "Identifier la pièce du modèle",
+          text: "Moen recommande de trouver le modèle pour identifier sa cartouche. D'autres robinets utilisent un joint ou un autre ensemble. Comparez la référence et les consignes du fabricant ; la seule apparence ne prouve pas la compatibilité.",
+        },
+        {
+          heading: "Vérifier la coupure d'eau",
+          text: "Ne tentez une réparation prévue pour l'utilisateur que si l'eau chaude et froide peut être coupée et que le fabricant explique la procédure. Si une vanne est bloquée, le corps corrodé ou l'eau continue de couler, arrêtez et appelez un plombier.",
+        },
+      ],
+      questions: [
+        {
+          question: "Puis-je acheter une cartouche qui semble identique ?",
+          answer:
+            "Non. Utilisez le modèle exact ou la référence de cartouche et les données de compatibilité du fabricant. De petites différences de joint ou de taille comptent.",
+        },
+        {
+          question: "Une fuite au pied du robinet a-t-elle la même cause ?",
+          answer:
+            "Pas forcément. Une fuite au pied, au flexible ou au raccord peut avoir une autre origine et demander un plombier plutôt qu'une réparation du bec.",
+        },
+      ],
+    },
+  },
 ];
 
 export function getLearningGuide(slug: string) {

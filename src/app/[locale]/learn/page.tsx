@@ -9,7 +9,7 @@ const copy = (locale: string) =>
     ? {
         title: "Comprendre avant de réparer",
         description:
-          "Quatre guides pratiques pour identifier la cause d'une panne courante, choisir une réparation adaptée et savoir quand demander de l'aide.",
+          "Des guides pratiques pour identifier la cause d'une panne courante, choisir une réparation adaptée et savoir quand demander de l'aide.",
         home: "Accueil",
         library: "Guides de réparation",
         read: "Lire le guide",
@@ -17,7 +17,7 @@ const copy = (locale: string) =>
       }
     : {
         title: "Understand before you repair",
-        description: "Four practical guides to identify common faults, choose a suitable repair, and know when to ask for help.",
+        description: "Practical guides to identify common faults, choose a suitable repair, and know when to ask for help.",
         home: "Home",
         library: "Repair guides",
         read: "Read guide",
