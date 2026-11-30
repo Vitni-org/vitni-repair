@@ -75,6 +75,7 @@ ${learningLinks}
 ${storyLinks}
 
 ## Sécurité
+Les problèmes partagés volontairement par la communauté peuvent alimenter des guides assistés par IA. La mention « Relu par un expert » s'applique uniquement aux guides éditoriaux et intégrés auxquels Vitni l'attribue ; les nouveaux guides publics générés ne la reçoivent pas automatiquement. [Méthode et limites](${basePath("/repair-safety/")}).
 Vitni fournit des informations éducatives générales, et non un diagnostic professionnel. Arrêtez-vous et demandez l’aide d’un professionnel pour les réparations électriques, au gaz, structurelles, sous pression ou présentant un autre danger. Les liens vers des vendeurs sont des pistes de recherche ; ils ne confirment ni compatibilité, ni stock, ni recommandation, ni partenariat.
 
 ## Détails lisibles par machine
@@ -106,6 +107,7 @@ ${learningLinks}
 ${storyLinks}
 
 ## Safety
+Community members can choose to share repair problems that become AI-assisted guides. The “Expert reviewed” label applies only to Vitni's curated and editorial guides; newly generated public guides do not receive it automatically. [Method and limits](${basePath("/repair-safety/")}).
 Vitni offers general educational guidance, not a substitute for a qualified technician. Stop and seek professional help for electrical, gas, structural, heavy, pressurized, or otherwise unsafe repairs. Retailer search links are suggestions, not verified matches, stock checks, endorsements, or partnerships.
 
 ## Machine-readable detail
@@ -156,6 +158,7 @@ Vitni souhaite échanger avec des réparateurs locaux, des Repair Cafés, des at
 # Sécurité
 
 URL : ${basePath("/repair-safety/")}
+Les questions peuvent venir de la communauté. Les guides intégrés et les conseils éditoriaux portent la mention « Relu par un expert » ; les guides publics générés par IA ne la portent pas automatiquement.
 Les guides de Vitni sont des informations générales et non des inspections, notices fabricant ou diagnostics professionnels. Vérifiez les consignes propres au modèle et la compatibilité des pièces. Pour les risques électriques, le gaz, la structure, la pression ou les systèmes critiques, arrêtez-vous et demandez une aide qualifiée.
 
 # Exemples illustratifs (pas des témoignages clients)
@@ -186,6 +189,7 @@ Vitni is looking to hear from local repairers, repair cafés and community works
 # Safety
 
 URL: ${basePath("/repair-safety/")}
+Community members may contribute repair questions. Curated and editorial guides carry the “Expert reviewed” label; AI-generated public guides do not receive it automatically.
 Vitni's built-in library offers general guidance. Photo-based repair suggestions are estimates, not inspections, product manuals, or professional diagnoses. Check model-specific instructions and exact part fit. Stop and ask qualified help for electrical, gas, structural, pressurized, unstable, or safety-critical repairs.
 
 # Illustrative scenarios (not customer testimonials)

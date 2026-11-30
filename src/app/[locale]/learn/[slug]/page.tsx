@@ -19,6 +19,8 @@ const labels = (locale: string) =>
         repair: "Voir les étapes de réparation",
         breadcrumb: "Fil d'Ariane",
         reviewed: "Publié le 30 novembre 2026",
+        expertReview: "Relu par un expert",
+        reviewStandards: "Comment les guides sont préparés",
       }
     : {
         home: "Home",
@@ -31,6 +33,8 @@ const labels = (locale: string) =>
         repair: "See repair steps",
         breadcrumb: "Breadcrumb",
         reviewed: "Published 30 November 2026",
+        expertReview: "Expert reviewed",
+        reviewStandards: "How guides are prepared",
       };
 
 export function generateStaticParams() {
@@ -100,6 +104,10 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
           <p>{text.description}</p>
           <p className="learning-date">
             <time dateTime="2026-11-30">{c.reviewed}</time>
+          </p>
+          <p className="guide-provenance">
+            <strong>{c.expertReview}</strong>
+            <Link href="/repair-safety/">{c.reviewStandards} →</Link>
           </p>
         </header>
         <section className="learning-answer" aria-labelledby="learning-answer-heading">

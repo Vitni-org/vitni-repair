@@ -9,19 +9,23 @@ const copy = (locale: string) =>
     ? {
         title: "Comprendre avant de réparer",
         description:
-          "Des guides pratiques pour identifier la cause d'une panne courante, choisir une réparation adaptée et savoir quand demander de l'aide.",
+          "Des conseils de réparation inspirés par la communauté et relus par un expert pour identifier une panne courante et choisir la suite.",
         home: "Accueil",
         library: "Guides de réparation",
         read: "Lire le guide",
         eyebrow: "Conseils sourcés",
+        community: "Des questions partagées par la communauté et des guides relus par un expert.",
+        reviewed: "Relu par un expert",
       }
     : {
         title: "Understand before you repair",
-        description: "Practical guides to identify common faults, choose a suitable repair, and know when to ask for help.",
+        description: "Community-inspired, expert-reviewed repair advice to identify common faults and choose a suitable next step.",
         home: "Home",
         library: "Repair guides",
         read: "Read guide",
         eyebrow: "Sourced repair advice",
+        community: "Community-shared repair questions and expert-reviewed guides.",
+        reviewed: "Expert reviewed",
       };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -77,13 +81,16 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
         <p className="eyebrow">{c.eyebrow}</p>
         <h1>{c.title}</h1>
         <p>{c.description}</p>
+        <p className="learning-community-note">{c.community}</p>
       </header>
       <div className="learning-grid">
         {learningGuides.map((guide) => {
           const text = guide[locale === "fr" ? "fr" : "en"];
           return (
             <article className="learning-card" key={guide.slug}>
-              <p className="eyebrow">{guide.source.publisher}</p>
+              <p className="eyebrow">
+                {c.reviewed} · {guide.source.publisher}
+              </p>
               <h2>
                 <Link href={`/learn/${guide.slug}/`}>{text.title}</Link>
               </h2>

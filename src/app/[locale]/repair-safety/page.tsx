@@ -70,6 +70,16 @@ export default async function RepairSafetyPage({ params }: { params: Promise<{ l
             <p>{t("howP2")}</p>
           </div>
         </section>
+        <section aria-labelledby="safety-review-title">
+          <span aria-hidden="true">
+            <BookOpenCheck />
+          </span>
+          <div>
+            <h2 id="safety-review-title">{t("reviewTitle")}</h2>
+            <p>{t("reviewP1")}</p>
+            <p>{t("reviewP2")}</p>
+          </div>
+        </section>
         <section aria-labelledby="safety-stop-title">
           <span aria-hidden="true">
             <ShieldCheck />

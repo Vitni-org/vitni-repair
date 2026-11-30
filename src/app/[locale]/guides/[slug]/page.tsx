@@ -136,6 +136,18 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
           <p className="guide-detail-hero__desc" lang={contentLocale}>
             {guide.desc}
           </p>
+          <p className="guide-provenance">
+            <strong>
+              {guide.source === "curated"
+                ? locale === "fr"
+                  ? "Relu par un expert"
+                  : "Expert reviewed"
+                : locale === "fr"
+                  ? "Partagé par la communauté · assisté par IA"
+                  : "Community shared · AI assisted"}
+            </strong>
+            <Link href="/repair-safety/">{locale === "fr" ? "Comment les guides sont préparés" : "How guides are prepared"} →</Link>
+          </p>
           <p className="guide-detail-hero__hint">
             {guide.steps.length > 0 && guide.steps.slice(0, MAX_REPAIR_STEP_ILLUSTRATIONS).every((step) => Boolean(step.image))
               ? t("stepsReady")
