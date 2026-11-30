@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -76,6 +77,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             {children}
             <SiteFooter />
             <GoogleAnalytics />
+            <Script
+              id="umami-analytics"
+              src="https://analytics.chromatique.cc/script.js"
+              data-website-id="7524e649-1987-4846-8e4b-7db812d22a59"
+              defer
+              strategy="afterInteractive"
+            />
             <PwaRegistrar />
           </RetailerMarketProvider>
         </NextIntlClientProvider>
