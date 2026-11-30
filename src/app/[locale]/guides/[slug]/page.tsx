@@ -15,6 +15,7 @@ import { getGuide, curatedGuidePaths } from "@/lib/guide-repository";
 import { repairSectorByLabel } from "@/lib/repair-sectors";
 import { localizedLevel, localizedSectorLabel } from "@/lib/catalog-localization";
 import { createBreadcrumbList, createOrganization, serializeJsonLd } from "@/lib/structured-data";
+import { learningGuides } from "@/lib/learning-guides";
 
 export const runtime = "nodejs";
 
@@ -62,6 +63,8 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
   const artwork = guideArtwork(guide);
   const origin = (process.env.PUBLIC_SITE_URL || "https://vitni.cc").replace(/\/$/, "");
   const imageUrl = new URL(artwork.src, origin).href;
+  const relatedLearningGuide = learningGuides.find((item) => item.relatedGuide === guide.slug);
+  const researchSources = guide.sources?.length ? guide.sources : relatedLearningGuide ? [relatedLearningGuide.source] : [];
   const guideStructuredData =
     guide.safety === "safe_diy"
       ? {
@@ -73,6 +76,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
           image: imageUrl,
           mainEntityOfPage: `${origin}${prefix}/guides/${guide.slug}/`,
           inLanguage: guide.contentLocale || locale,
+          citation: researchSources.map((source) => source.url),
           tool: guide.tools.map((name) => ({ "@type": "HowToTool", name })),
           supply: guide.parts.map((part) => ({ "@type": "HowToSupply", name: part.name, description: part.details })),
           step: guide.steps.map((step, index) => ({
@@ -91,6 +95,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
           url: `${origin}${prefix}/guides/${guide.slug}/`,
           inLanguage: guide.contentLocale || locale,
           author: { "@id": `${origin}/#organization` },
+          citation: researchSources.map((source) => source.url),
         };
   const jsonLd = serializeJsonLd({
     "@context": "https://schema.org",
@@ -204,11 +209,11 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
               <PartSourcingNote />
             </div>
           )}
-          {!!guide.sources?.length && (
+          {!!researchSources.length && (
             <div className="guide-aside-card guide-sources">
               <h2>{t("researchSources")}</h2>
               <ul>
-                {guide.sources.map((source) => (
+                {researchSources.map((source) => (
                   <li key={source.url}>
                     <a href={source.url} rel="noopener noreferrer" target="_blank">
                       {source.title}
@@ -220,6 +225,11 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
             </div>
           )}
           <div className="guide-aside-links">
+            {relatedLearningGuide && (
+              <Link href={`/learn/${relatedLearningGuide.slug}/`}>
+                {locale === "fr" ? "Comprendre ce problème" : "Understand this problem"} <ArrowRight aria-hidden="true" />
+              </Link>
+            )}
             <Link href="/guides/">
               {t("browseAll")} <ArrowRight aria-hidden="true" />
             </Link>

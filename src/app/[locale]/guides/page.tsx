@@ -11,6 +11,7 @@ import { isRepairSector } from "@/lib/repair-sectors";
 import { getLocalizedSectors, localizedAreaLabel, localizedSectorLabel } from "@/lib/catalog-localization";
 import { searchGuides } from "@/lib/guide-repository";
 import { createBreadcrumbList, createOrganization, serializeJsonLd } from "@/lib/structured-data";
+import { learningGuides } from "@/lib/learning-guides";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -143,6 +144,26 @@ export default async function GuidesPage({
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="learning-teaser" aria-labelledby="learning-teaser-heading">
+        <p className="eyebrow">{locale === "fr" ? "Conseils sourcés" : "Sourced repair advice"}</p>
+        <h2 id="learning-teaser-heading">{locale === "fr" ? "Comprendre avant de réparer" : "Understand before you repair"}</h2>
+        <p>
+          {locale === "fr"
+            ? "Identifiez la cause du problème, les vérifications utiles et le moment où demander de l'aide."
+            : "Find the cause, make the right checks, and know when to ask for help."}
+        </p>
+        <div className="learning-teaser__links">
+          {learningGuides.map((guide) => (
+            <Link href={`/learn/${guide.slug}/`} key={guide.slug}>
+              {guide[locale === "fr" ? "fr" : "en"].title} →
+            </Link>
+          ))}
+        </div>
+        <Link className="learning-teaser__all" href="/learn/">
+          {locale === "fr" ? "Tous les conseils" : "All advice guides"} →
+        </Link>
       </section>
 
       <section aria-labelledby="library-title" className="library-tools">

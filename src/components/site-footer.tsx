@@ -17,15 +17,11 @@ export function SiteFooter() {
             </span>
             Vitni
           </Link>
-          <p className="text-muted-foreground mt-3 max-w-sm text-sm">
-            {t("description")}
-          </p>
+          <p className="text-muted-foreground mt-3 max-w-sm text-sm">{t("description")}</p>
         </div>
         <div>
           <p className="mb-2 font-extrabold">{t("everydayRepairs")}</p>
-          <p className="text-muted-foreground max-w-md text-sm">
-            {t("everydayDescription")}
-          </p>
+          <p className="text-muted-foreground max-w-md text-sm">{t("everydayDescription")}</p>
         </div>
         <nav aria-label={common("footerNavigation")} className="flex flex-col items-start gap-2 text-sm font-bold">
           <Link
@@ -43,6 +39,9 @@ export function SiteFooter() {
             href="/guides/"
           >
             {t("exploreGuides")}
+          </Link>
+          <Link className="underline-offset-4 hover:underline" href="/learn/">
+            {t("understandRepairs")}
           </Link>
           <Link
             className="underline-offset-4 hover:underline"

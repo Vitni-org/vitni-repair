@@ -4,6 +4,7 @@ import { extendedGuides } from "../../site-data-extended.js";
 import { inferRepairSector, type RepairSector } from "@/lib/repair-sectors";
 import { localizeCuratedGuide, localizeCuratedStory, localizedSectorLabel } from "@/lib/catalog-localization";
 import type { Locale } from "@/i18n/routing";
+import { learningGuides } from "@/lib/learning-guides";
 
 export type RepairArea = "Bike" | "Home" | "Clothes" | "Other";
 
@@ -104,7 +105,10 @@ export const curatedGuides = [...rawGuides, ...extendedGuides] as CuratedGuide[]
 export const repairStories = rawStories as unknown as Record<string, RepairStory>;
 
 export function titleForRepairStep(instruction: string, ordinal: number) {
-  const clean = instruction.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
+  const clean = instruction
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?]+$/, "");
   if (!clean) return `Step ${ordinal}`;
   const action = clean.split(/[,;]|\bthen\b/i)[0]?.trim() || clean;
   const words = action.split(" ").slice(0, 6);
@@ -137,6 +141,7 @@ export function localGuideView(guide: CuratedGuide, locale: Locale | string = "e
       illustrationStatus: guide.stepImages?.[index] ? "ready" : "pending",
     })),
     parts: guide.parts.map((part) => (typeof part === "string" ? { name: part, details: "" } : part)),
+    sources: learningGuides.filter((item) => item.relatedGuide === guide.id).map((item) => item.source),
     visibility: "public",
     status: "published",
     source: "curated",
@@ -169,16 +174,38 @@ function decodeLocalCursor(cursor: string | null): number {
   return 0;
 }
 
-export type LocalGuideListOptions = { query?: string; area?: string; sector?: string; cursor?: string | null; limit?: number | string; locale?: Locale | string };
+export type LocalGuideListOptions = {
+  query?: string;
+  area?: string;
+  sector?: string;
+  cursor?: string | null;
+  limit?: number | string;
+  locale?: Locale | string;
+};
 
 export function localGuideList(options: LocalGuideListOptions = {}) {
   const { query = "", area = "All", sector = "All", cursor = null, limit = 6, locale = "en" } = options;
   const normalizedQuery = query.trim().toLowerCase();
-  const matches = curatedGuides.map((guide) => ({ guide, localized: localGuideView(guide, locale) })).filter(({ guide, localized }) => {
-    const repairSector = guide.sector || inferRepairSector({ id: guide.id, title: guide.title, area: guide.area });
-    const text = [localized.title, localized.desc, localized.area, localizedSectorLabel(repairSector, locale), ...localized.tools, ...localized.steps.map((step) => `${step.title} ${step.instruction}`), ...localized.parts.map((part) => `${part.name} ${part.details || ""}`)].join(" ").toLowerCase();
-    return (sector === "All" || !sector ? area === "All" || !area || guide.area === area : repairSector === sector) && (!normalizedQuery || text.includes(normalizedQuery));
-  });
+  const matches = curatedGuides
+    .map((guide) => ({ guide, localized: localGuideView(guide, locale) }))
+    .filter(({ guide, localized }) => {
+      const repairSector = guide.sector || inferRepairSector({ id: guide.id, title: guide.title, area: guide.area });
+      const text = [
+        localized.title,
+        localized.desc,
+        localized.area,
+        localizedSectorLabel(repairSector, locale),
+        ...localized.tools,
+        ...localized.steps.map((step) => `${step.title} ${step.instruction}`),
+        ...localized.parts.map((part) => `${part.name} ${part.details || ""}`),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return (
+        (sector === "All" || !sector ? area === "All" || !area || guide.area === area : repairSector === sector) &&
+        (!normalizedQuery || text.includes(normalizedQuery))
+      );
+    });
   const offset = decodeLocalCursor(cursor);
   const pageSize = Math.max(1, Math.min(Number(limit) || 6, 24));
   const items = matches.slice(offset, offset + pageSize).map(({ localized }) => localized);

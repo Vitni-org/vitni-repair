@@ -3,6 +3,7 @@ import { getStoryEntries } from "@/lib/content";
 import { searchGuides } from "@/lib/guide-repository";
 import { getLocalizedSectors } from "@/lib/catalog-localization";
 import type { Locale } from "@/i18n/routing";
+import { learningGuides } from "@/lib/learning-guides";
 
 const origin = (process.env.PUBLIC_SITE_URL || "https://vitni.cc").replace(/\/$/, "");
 const route = (locale: Locale, path: string) => `${origin}${locale === "fr" ? "/fr" : ""}${path}`;
@@ -29,6 +30,12 @@ export async function createLlmsIndex(locale: Locale = "en", full = false) {
   const stories = getStoryEntries(locale);
   const sectors = getLocalizedSectors(locale);
   const french = locale === "fr";
+  const learningLinks = learningGuides
+    .map((guide) => {
+      const copy = guide[locale];
+      return `- [${copy.title}](${basePath(`/learn/${guide.slug}/`)}): ${copy.description} Source: ${guide.source.publisher} (${guide.source.url})`;
+    })
+    .join("\n");
 
   if (!full) {
     const guideLinks = guides.map((guide) => `- [${guide.title}](${basePath(`/guides/${guide.slug}/`)}): ${guide.desc}`).join("\n");
@@ -49,6 +56,7 @@ export async function createLlmsIndex(locale: Locale = "en", full = false) {
 ## Pages
 - [Accueil](${basePath("/")}): Commencez une réparation avec une photo et une description.
 - [Bibliothèque de réparation](${basePath("/guides/")}): Recherchez des guides pratiques pour les vélos, les vêtements, la maison, les appareils et les objets du quotidien.
+- [Comprendre avant de réparer](${basePath("/learn/")}): Conseils sourcés pour diagnostiquer les pannes courantes.
 - [Demander un guide](${basePath("/#diagnose")}): Décrivez le problème et ajoutez éventuellement une photo.
 - [Aide de la communauté](${basePath("/#help")}): Trouvez des Repair Cafés et des ateliers, en commençant par Paris.
 - [Devenir partenaire](${basePath("/partners/")}): Contactez Vitni au sujet d’un partenariat local, associatif ou commercial.
@@ -59,6 +67,9 @@ ${sectorLinks}
 
 ## Guides publics
 ${guideLinks || "La bibliothèque propose des guides pratiques qui précisent les étapes et les limites de sécurité."}
+
+## Conseils sourcés
+${learningLinks}
 
 ## Exemples illustratifs (pas des témoignages clients)
 ${storyLinks}
@@ -76,6 +87,7 @@ Consultez [llms-full.txt](${basePath("/llms-full.txt")}), [sitemap.xml](${origin
 ## Pages
 - [Home](${basePath("/")}): Start a repair with a photo and description.
 - [Repair guide library](${basePath("/guides/")}): Search practical guides for bikes, clothing, home, appliances, and everyday objects.
+- [Understand before you repair](${basePath("/learn/")}): Sourced advice for common repair decisions.
 - [Repair request](${basePath("/#diagnose")}): Describe an issue and optionally upload a photo.
 - [Community repair help](${basePath("/#help")}): Find repair cafés and workshops, starting around Paris.
 - [Partner with Vitni](${basePath("/partners/")}): Contact Vitni about local repair, community workshop, parts, or product partnerships.
@@ -86,6 +98,9 @@ ${sectorLinks}
 
 ## Public repair guides
 ${guideLinks || "The library contains practical, safety-aware repair guides."}
+
+## Sourced advice guides
+${learningLinks}
 
 ## Illustrative scenarios (not customer testimonials)
 ${storyLinks}
@@ -129,6 +144,10 @@ ${sectorText}
 
 ${guideText}
 
+# Conseils sourcés
+
+${learningLinks}
+
 # Partenaires et aide locale
 
 URL : ${basePath("/partners/")}
@@ -154,6 +173,10 @@ ${sectorText}
 # Public repair guides
 
 ${guideText}
+
+# Sourced advice guides
+
+${learningLinks}
 
 # Partner and community contact
 
