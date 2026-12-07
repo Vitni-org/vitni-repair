@@ -10,11 +10,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale: requestedLocale } = await params;
   const locale = hasLocale(routing.locales, requestedLocale) ? requestedLocale : routing.defaultLocale;
   const t = await getTranslations({ locale, namespace: "seo" });
-  const route = locale === "fr" ? "/fr/" : "/";
   return {
     title: t("siteTitle"),
     description: t("siteDescription"),
-    alternates: { canonical: route, languages: { en: "/", fr: "/fr/" }, types: rssAlternate(locale) },
+    alternates: { canonical: "/", languages: { en: "/", fr: "/fr/" }, types: rssAlternate(locale) },
   };
 }
 

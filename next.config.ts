@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   trailingSlash: true,
+  // Keep canonical links in the initial HTML head for crawlers.
+  htmlLimitedBots: /.*/,
   async redirects() {
     return [
       { source: "/guides.html", destination: "/guides/", permanent: true },

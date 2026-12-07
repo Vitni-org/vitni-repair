@@ -30,18 +30,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!guide) return { title: t("guideNotFound"), robots: { index: false, follow: false } };
   const prefix = locale === "fr" ? "/fr" : "";
   const contentLocale = guide.contentLocale || locale;
+  const path = `/guides/${encodeURIComponent(guide.slug)}/`;
   return {
     title: t("metaTitle", { title: guide.title }),
     description: guide.desc,
     category: localizedSectorLabel(guide.sector, locale),
     alternates: {
-      canonical: `${prefix}/guides/${guide.slug}/`,
-      languages: { en: `/guides/${guide.slug}/`, fr: `/fr/guides/${guide.slug}/` },
+      canonical: path,
+      languages: { en: path, fr: `/fr${path}` },
       types: rssAlternate(locale),
     },
     openGraph: {
       type: "article",
-      url: `${prefix}/guides/${guide.slug}/`,
+      url: `${prefix}${path}`,
       title: guide.title,
       description: guide.desc,
       locale: contentLocale === "fr" ? "fr_FR" : "en_GB",

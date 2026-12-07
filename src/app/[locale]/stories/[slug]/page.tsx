@@ -20,15 +20,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const prefix = locale === "fr" ? "/fr" : "";
   const title = t("titlePrefix", { title: story.title });
   const description = t("metaDescription", { situation: story.situation });
+  const path = `/stories/${slug}/`;
   return {
     title,
     description,
     alternates: {
-      canonical: `${prefix}/stories/${slug}/`,
-      languages: { en: `/stories/${slug}/`, fr: `/fr/stories/${slug}/` },
+      canonical: path,
+      languages: { en: path, fr: `/fr${path}` },
       types: rssAlternate(locale),
     },
-    openGraph: { type: "article", url: `${prefix}/stories/${slug}/`, title, description, images: [{ url: story.image, alt: story.alt }] },
+    openGraph: { type: "article", url: `${prefix}${path}`, title, description, images: [{ url: story.image, alt: story.alt }] },
     twitter: { card: "summary_large_image", title, description, images: [story.image] },
   };
 }

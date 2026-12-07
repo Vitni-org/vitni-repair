@@ -37,8 +37,6 @@ export async function generateMetadata({ params }: Pick<LocaleLayoutProps, "para
     manifest: locale === "fr" ? "/fr/manifest.webmanifest" : "/manifest.webmanifest",
     icons: { icon: "/icon.svg?v=3", apple: "/images/vitni-mark.svg?v=3" },
     alternates: {
-      canonical: locale === "fr" ? "/fr/" : "/",
-      languages: { en: "/", fr: "/fr/" },
       types: { "application/rss+xml": locale === "fr" ? "/fr/feed.xml" : "/feed.xml" },
     },
     openGraph: {

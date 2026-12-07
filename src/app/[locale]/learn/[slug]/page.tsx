@@ -46,12 +46,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const guide = getLearningGuide(slug);
   if (!guide) return { robots: { index: false, follow: false } };
   const text = guide[locale === "fr" ? "fr" : "en"];
-  const path = `${locale === "fr" ? "/fr" : ""}/learn/${slug}/`;
+  const path = `/learn/${slug}/`;
   return {
     title: `${text.title} | Vitni`,
     description: text.description,
-    alternates: { canonical: path, languages: { en: `/learn/${slug}/`, fr: `/fr/learn/${slug}/` } },
-    openGraph: { type: "article", title: text.title, description: text.description, url: path, locale: locale === "fr" ? "fr_FR" : "en_GB" },
+    alternates: { canonical: path, languages: { en: path, fr: `/fr${path}` } },
+    openGraph: {
+      type: "article",
+      title: text.title,
+      description: text.description,
+      url: locale === "fr" ? `/fr${path}` : path,
+      locale: locale === "fr" ? "fr_FR" : "en_GB",
+    },
   };
 }
 

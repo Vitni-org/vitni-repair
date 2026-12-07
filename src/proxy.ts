@@ -1,7 +1,16 @@
 import createMiddleware from "next-intl/middleware";
+import type { NextRequest } from "next/server";
 import { routing } from "@/i18n/routing";
 
-export default createMiddleware(routing);
+const localize = createMiddleware(routing);
+
+export default function proxy(request: NextRequest) {
+  const response = localize(request);
+  if (request.nextUrl.searchParams.has("cursor")) {
+    response.headers.set("X-Robots-Tag", "noindex");
+  }
+  return response;
+}
 
 export const config = {
   matcher: [

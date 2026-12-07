@@ -27,19 +27,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const prefix = locale === "fr" ? "/fr" : "";
   const title = t("metaTitle", { sector: sector.label });
   const description = t("metaDescription", { sector: sector.label.toLowerCase() });
+  const path = `/guides/sector/${slug}/`;
   return {
     title,
     description,
     alternates: {
-      canonical: `${prefix}/guides/sector/${slug}/`,
-      languages: { en: `/guides/sector/${slug}/`, fr: `/fr/guides/sector/${slug}/` },
+      canonical: path,
+      languages: { en: path, fr: `/fr${path}` },
       types: rssAlternate(locale),
     },
     openGraph: {
       type: "website",
       title,
       description,
-      url: `${prefix}/guides/sector/${slug}/`,
+      url: `${prefix}${path}`,
       images: [{ url: "/images/og/repairlens-share.png", alt: locale === "fr" ? "Vitni, votre compagnon réparation" : "Vitni repair guides" }],
     },
     twitter: { card: "summary_large_image", title, description, images: ["/images/og/repairlens-share.png"] },

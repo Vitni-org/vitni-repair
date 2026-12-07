@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: `${t("title")} | Vitni`,
     description: t("intro"),
-    alternates: { canonical: `${prefix}/guides/`, languages: { en: "/guides/", fr: "/fr/guides/" }, types: rssAlternate(locale) },
+    alternates: { canonical: "/guides/", languages: { en: "/guides/", fr: "/fr/guides/" }, types: rssAlternate(locale) },
     openGraph: {
       type: "website",
       title: `${t("title")} | Vitni`,

@@ -9,11 +9,10 @@ import { getPaddleCreditConfig, isRepairCreditLedgerReady } from "@/lib/repair-c
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "credits" });
-  const prefix = locale === "fr" ? "/fr" : "";
   return {
     title: `${t("title")} | Vitni`,
     description: t("intro"),
-    alternates: { canonical: `${prefix}/credits/` },
+    alternates: { canonical: "/credits/" },
     robots: { index: false, follow: true },
   };
 }

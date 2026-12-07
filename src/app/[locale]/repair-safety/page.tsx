@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return {
     title: t("metaTitle"),
     description: t("description"),
-    alternates: { canonical: url, languages: { en: route, fr: `/fr${route}` }, types: rssAlternate(locale) },
+    alternates: { canonical: route, languages: { en: route, fr: `/fr${route}` }, types: rssAlternate(locale) },
     openGraph: { type: "article", title: t("metaTitle"), description: t("description"), url },
   };
 }

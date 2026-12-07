@@ -4,16 +4,19 @@ import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { GuideIllustrations } from "@/components/guide-illustrations";
 import { getUnlistedGuide } from "@/lib/guide-repository";
+import { rssAlternate } from "@/lib/guide-feed";
 import { localizedSectorLabel } from "@/lib/catalog-localization";
 import type { Locale } from "@/i18n/routing";
 
 export const runtime = "nodejs";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; token: string }> }): Promise<Metadata> {
+  const { locale, token } = await params;
   const t = await getTranslations({ locale, namespace: "sharedGuide" });
+  const guide = await getUnlistedGuide(token, locale);
   return {
     title: t("metaTitle"),
+    ...(guide && { alternates: { canonical: `/repairs/${encodeURIComponent(token)}/`, types: rssAlternate(locale) } }),
     robots: { index: false, follow: false, googleBot: { index: false, follow: false, noimageindex: true } },
   };
 }

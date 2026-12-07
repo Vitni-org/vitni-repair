@@ -31,12 +31,11 @@ const copy = (locale: string) =>
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const c = copy(locale);
-  const path = `${locale === "fr" ? "/fr" : ""}/learn/`;
   return {
     title: `${c.title} | Vitni`,
     description: c.description,
-    alternates: { canonical: path, languages: { en: "/learn/", fr: "/fr/learn/" } },
-    openGraph: { type: "website", title: c.title, description: c.description, url: path },
+    alternates: { canonical: "/learn/", languages: { en: "/learn/", fr: "/fr/learn/" } },
+    openGraph: { type: "website", title: c.title, description: c.description, url: locale === "fr" ? "/fr/learn/" : "/learn/" },
   };
 }
 
