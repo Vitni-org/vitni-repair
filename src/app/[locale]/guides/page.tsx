@@ -155,11 +155,14 @@ export default async function GuidesPage({
             : "Find the cause, make the right checks, and know when to ask for help."}
         </p>
         <div className="learning-teaser__links">
-          {learningGuides.map((guide) => (
-            <Link href={`/learn/${guide.slug}/`} key={guide.slug}>
-              {guide[locale === "fr" ? "fr" : "en"].title} →
-            </Link>
-          ))}
+          {learningGuides
+            .slice(-10)
+            .reverse()
+            .map((guide) => (
+              <Link href={`/learn/${guide.slug}/`} key={guide.slug}>
+                {guide[locale === "fr" ? "fr" : "en"].title} →
+              </Link>
+            ))}
         </div>
         <Link className="learning-teaser__all" href="/learn/">
           {locale === "fr" ? "Tous les conseils" : "All advice guides"} →

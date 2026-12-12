@@ -8,23 +8,20 @@ const copy = (locale: string) =>
   locale === "fr"
     ? {
         title: "Comprendre avant de réparer",
-        description:
-          "Des conseils de réparation inspirés par la communauté et relus par un expert pour identifier une panne courante et choisir la suite.",
+        description: "Des conseils de réparation sourcés pour identifier une panne courante et choisir la suite.",
         home: "Accueil",
         library: "Guides de réparation",
         read: "Lire le guide",
         eyebrow: "Conseils sourcés",
-        community: "Des questions partagées par la communauté et des guides relus par un expert.",
         reviewed: "Relu par un expert",
       }
     : {
         title: "Understand before you repair",
-        description: "Community-inspired, expert-reviewed repair advice to identify common faults and choose a suitable next step.",
+        description: "Sourced repair advice to identify common faults and choose a suitable next step.",
         home: "Home",
         library: "Repair guides",
         read: "Read guide",
         eyebrow: "Sourced repair advice",
-        community: "Community-shared repair questions and expert-reviewed guides.",
         reviewed: "Expert reviewed",
       };
 
@@ -34,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: `${c.title} | Vitni`,
     description: c.description,
-    alternates: { canonical: "/learn/", languages: { en: "/learn/", fr: "/fr/learn/" } },
+    alternates: { canonical: locale === "fr" ? "/fr/learn/" : "/learn/", languages: { en: "/learn/", fr: "/fr/learn/" } },
     openGraph: { type: "website", title: c.title, description: c.description, url: locale === "fr" ? "/fr/learn/" : "/learn/" },
   };
 }
@@ -80,7 +77,6 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
         <p className="eyebrow">{c.eyebrow}</p>
         <h1>{c.title}</h1>
         <p>{c.description}</p>
-        <p className="learning-community-note">{c.community}</p>
       </header>
       <div className="learning-grid">
         {learningGuides.map((guide) => {
@@ -88,7 +84,8 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
           return (
             <article className="learning-card" key={guide.slug}>
               <p className="eyebrow">
-                {c.reviewed} · {guide.source.publisher}
+                {guide.expertReviewed !== false && `${c.reviewed} · `}
+                {guide.source.publisher}
               </p>
               <h2>
                 <Link href={`/learn/${guide.slug}/`}>{text.title}</Link>

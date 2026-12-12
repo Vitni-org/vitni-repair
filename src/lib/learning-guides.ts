@@ -1,7 +1,15 @@
+import { demandRepairGuides } from "./demand-repair-guides";
+import type { RepairSector } from "./repair-sectors";
+
 export type LearningGuide = {
   slug: string;
-  relatedGuide: string;
+  sector?: RepairSector;
+  relatedGuide?: string;
+  relatedLinks?: { href: string; en: string; fr: string }[];
+  datePublished?: string;
+  expertReviewed?: boolean;
   source: { title: string; publisher: string; url: string };
+  additionalSources?: LearningGuide["source"][];
   en: LearningGuideCopy;
   fr: LearningGuideCopy;
 };
@@ -586,6 +594,7 @@ export const learningGuides: LearningGuide[] = [
       ],
     },
   },
+  ...demandRepairGuides,
 ];
 
 export function getLearningGuide(slug: string) {

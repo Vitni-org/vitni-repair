@@ -43,13 +43,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/", frequency: "weekly" as const, priority: 1 },
     { path: "/guides/", frequency: "weekly" as const, priority: 0.85 },
     { path: "/learn/", frequency: "monthly" as const, priority: 0.75 },
-    ...learningGuides.map(({ slug }) => ({ path: `/learn/${slug}/`, frequency: "yearly" as const, priority: 0.7 })),
     { path: "/partners/", frequency: "monthly" as const, priority: 0.65 },
     { path: "/repair-safety/", frequency: "yearly" as const, priority: 0.55 },
     ...repairSectors.map(({ slug }) => ({ path: `/guides/sector/${slug}/`, frequency: "weekly" as const, priority: 0.7 })),
   ];
   const staticPages = staticPaths.map(({ path, frequency, priority }) => canonicalEntry(path, frequency, priority));
+  const learningPages = learningGuides.flatMap(({ slug, datePublished }) => {
+    const path = `/learn/${slug}/`;
+    const entry = {
+      ...canonicalEntry(path, "yearly", 0.7),
+      ...(datePublished ? { lastModified: datePublished } : {}),
+    };
+    return [entry, { ...entry, url: languages(path).fr }];
+  });
   const guidePages = [...guideSlugs].map((slug) => canonicalEntry(`/guides/${encodeURIComponent(slug)}/`, "monthly", 0.7));
   const storyPages = getStoryEntries().map(({ id }) => canonicalEntry(`/stories/${id}/`, "yearly", 0.55));
-  return [...staticPages, ...guidePages, ...storyPages];
+  return [...staticPages, ...learningPages, ...guidePages, ...storyPages];
 }

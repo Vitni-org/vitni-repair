@@ -18,7 +18,7 @@ const labels = (locale: string) =>
           "Ce guide synthétise les consignes citées. Vérifiez toujours la notice du modèle concerné et les limites de sécurité avant d'agir.",
         repair: "Voir les étapes de réparation",
         breadcrumb: "Fil d'Ariane",
-        reviewed: "Publié le 30 novembre 2026",
+        published: "Publié le",
         expertReview: "Relu par un expert",
         reviewStandards: "Comment les guides sont préparés",
       }
@@ -32,7 +32,7 @@ const labels = (locale: string) =>
         sourceNote: "This guide summarises the linked instructions. Always check your exact model's manual and the safety limits before acting.",
         repair: "See repair steps",
         breadcrumb: "Breadcrumb",
-        reviewed: "Published 30 November 2026",
+        published: "Published",
         expertReview: "Expert reviewed",
         reviewStandards: "How guides are prepared",
       };
@@ -45,12 +45,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const guide = getLearningGuide(slug);
   if (!guide) return { robots: { index: false, follow: false } };
-  const text = guide[locale === "fr" ? "fr" : "en"];
+  const french = locale === "fr";
+  const text = guide[french ? "fr" : "en"];
   const path = `/learn/${slug}/`;
   return {
     title: `${text.title} | Vitni`,
     description: text.description,
-    alternates: { canonical: path, languages: { en: path, fr: `/fr${path}` } },
+    alternates: { canonical: french ? `/fr${path}` : path, languages: { en: path, fr: `/fr${path}`, "x-default": path } },
     openGraph: {
       type: "article",
       title: text.title,
@@ -65,10 +66,16 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
   const { locale, slug } = await params;
   const guide = getLearningGuide(slug);
   if (!guide) notFound();
-  const text = guide[locale === "fr" ? "fr" : "en"];
+  const language = locale === "fr" ? "fr" : "en";
+  const text = guide[language];
   const c = labels(locale);
   const prefix = locale === "fr" ? "/fr" : "";
   const url = `${origin}${prefix}/learn/${slug}/`;
+  const sources = [guide.source, ...(guide.additionalSources ?? [])];
+  const datePublished = guide.datePublished ?? "2026-11-30";
+  const formattedDate = new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(
+    new Date(datePublished),
+  );
   const jsonLd = serializeJsonLd({
     "@context": "https://schema.org",
     "@graph": [
@@ -80,10 +87,10 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
         url,
         mainEntityOfPage: url,
         inLanguage: locale,
-        datePublished: "2026-11-30",
+        datePublished,
         author: { "@id": `${origin}/#organization` },
         publisher: { "@id": `${origin}/#organization` },
-        citation: guide.source.url,
+        citation: sources.map(({ url }) => url),
         about: text.sections.map(({ heading }) => heading),
       },
       createBreadcrumbList(origin, [
@@ -109,10 +116,10 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
           <h1>{text.title}</h1>
           <p>{text.description}</p>
           <p className="learning-date">
-            <time dateTime="2026-11-30">{c.reviewed}</time>
+            {c.published} <time dateTime={datePublished}>{formattedDate}</time>
           </p>
           <p className="guide-provenance">
-            <strong>{c.expertReview}</strong>
+            {guide.expertReviewed !== false && <strong>{c.expertReview}</strong>}
             <Link href="/repair-safety/">{c.reviewStandards} →</Link>
           </p>
         </header>
@@ -147,15 +154,24 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
         <section className="learning-source" aria-labelledby="learning-source-heading">
           <h2 id="learning-source-heading">{c.source}</h2>
           <p>{c.sourceNote}</p>
-          <p>
-            <a href={guide.source.url} rel="noopener noreferrer" target="_blank">
-              {guide.source.publisher}: {guide.source.title} ↗
-            </a>
-          </p>
+          {sources.map((source) => (
+            <p key={source.url}>
+              <a href={source.url} rel="noopener noreferrer" target="_blank">
+                {source.publisher}: {source.title} ↗
+              </a>
+            </p>
+          ))}
         </section>
-        <p className="learning-library-link">
-          <Link href={`/guides/${guide.relatedGuide}/`}>{c.repair} →</Link>
-        </p>
+        {guide.relatedGuide && (
+          <p className="learning-library-link">
+            <Link href={`/guides/${guide.relatedGuide}/`}>{c.repair} →</Link>
+          </p>
+        )}
+        {guide.relatedLinks?.map((link) => (
+          <p className="learning-library-link" key={link.href}>
+            <Link href={link.href}>{link[language]} →</Link>
+          </p>
+        ))}
       </article>
     </main>
   );

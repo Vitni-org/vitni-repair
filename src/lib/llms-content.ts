@@ -30,10 +30,12 @@ export async function createLlmsIndex(locale: Locale = "en", full = false) {
   const stories = getStoryEntries(locale);
   const sectors = getLocalizedSectors(locale);
   const french = locale === "fr";
+  const sourceLabel = french ? "Sources consultées" : "Sources consulted";
   const learningLinks = learningGuides
     .map((guide) => {
       const copy = guide[locale];
-      return `- [${copy.title}](${basePath(`/learn/${guide.slug}/`)}): ${copy.description} Source: ${guide.source.publisher} (${guide.source.url})`;
+      const sources = [guide.source, ...(guide.additionalSources ?? [])].map(({ publisher, url }) => `[${publisher}](${url})`).join(", ");
+      return `- [${copy.title}](${basePath(`/learn/${guide.slug}/`)}): ${copy.description} ${sourceLabel}: ${sources}`;
     })
     .join("\n");
 
@@ -107,13 +109,25 @@ ${learningLinks}
 ${storyLinks}
 
 ## Safety
-Community members can choose to share repair problems that become AI-assisted guides. The “Expert reviewed” label applies only to Vitni's curated and editorial guides; newly generated public guides do not receive it automatically. [Method and limits](${basePath("/repair-safety/")}).
+Community members can choose to share repair problems that become AI-assisted guides. Vitni displays the “Expert reviewed” label where it has assigned it to a guide. [Method and limits](${basePath("/repair-safety/")}).
 Vitni offers general educational guidance, not a substitute for a qualified technician. Stop and seek professional help for electrical, gas, structural, heavy, pressurized, or otherwise unsafe repairs. Retailer search links are suggestions, not verified matches, stock checks, endorsements, or partnerships.
 
 ## Machine-readable detail
 See [llms-full.txt](${basePath("/llms-full.txt")}), [sitemap.xml](${origin}/sitemap.xml), the [RSS feed](${basePath("/feed.xml")}), and [robots.txt](${origin}/robots.txt) for expanded and crawlable content.
 `;
   }
+
+  const learningText = learningGuides
+    .map((guide) => {
+      const copy = guide[locale];
+      const checks = copy.sections.map(({ heading, text }) => `### ${heading}\n${text}`).join("\n\n");
+      const questions = copy.questions.map(({ question, answer }) => `- ${question} ${answer}`).join("\n");
+      const sources = [guide.source, ...(guide.additionalSources ?? [])]
+        .map(({ publisher, title, url }) => `- [${publisher} · ${title}](${url})`)
+        .join("\n");
+      return `## ${copy.title}\nURL: ${basePath(`/learn/${guide.slug}/`)}\n\n${copy.answer}\n\n${checks}\n\n${questions}\n\n${sourceLabel}\n${sources}`;
+    })
+    .join("\n\n");
 
   const guideText = guides
     .map((guide) => {
@@ -148,7 +162,7 @@ ${guideText}
 
 # Conseils sourcés
 
-${learningLinks}
+${learningText}
 
 # Partenaires et aide locale
 
@@ -158,7 +172,7 @@ Vitni souhaite échanger avec des réparateurs locaux, des Repair Cafés, des at
 # Sécurité
 
 URL : ${basePath("/repair-safety/")}
-Les questions peuvent venir de la communauté. Les guides intégrés et les conseils éditoriaux portent la mention « Relu par un expert » ; les guides publics générés par IA ne la portent pas automatiquement.
+Les questions peuvent venir de la communauté. Vitni affiche la mention « Relu par un expert » sur les guides auxquels elle l’a attribuée.
 Les guides de Vitni sont des informations générales et non des inspections, notices fabricant ou diagnostics professionnels. Vérifiez les consignes propres au modèle et la compatibilité des pièces. Pour les risques électriques, le gaz, la structure, la pression ou les systèmes critiques, arrêtez-vous et demandez une aide qualifiée.
 
 # Exemples illustratifs (pas des témoignages clients)
@@ -179,7 +193,7 @@ ${guideText}
 
 # Sourced advice guides
 
-${learningLinks}
+${learningText}
 
 # Partner and community contact
 
@@ -189,7 +203,7 @@ Vitni is looking to hear from local repairers, repair cafés and community works
 # Safety
 
 URL: ${basePath("/repair-safety/")}
-Community members may contribute repair questions. Curated and editorial guides carry the “Expert reviewed” label; AI-generated public guides do not receive it automatically.
+Community members may contribute repair questions. Vitni displays the “Expert reviewed” label where it has assigned it to a guide.
 Vitni's built-in library offers general guidance. Photo-based repair suggestions are estimates, not inspections, product manuals, or professional diagnoses. Check model-specific instructions and exact part fit. Stop and ask qualified help for electrical, gas, structural, pressurized, unstable, or safety-critical repairs.
 
 # Illustrative scenarios (not customer testimonials)

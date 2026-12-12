@@ -6,6 +6,12 @@ Vitni's Cloudflare Worker starts one durable guide-scout Workflow every Monday a
 
 The scout uses OpenAI Responses web search to find qualitative evidence and stores the actual cited HTTPS sources. It does not have Google Search Console credentials, so it must not claim Google query volume, rankings, or traffic figures. Search Console query/impression data can be added after OAuth access is configured.
 
+## Keyword discovery
+
+The scout starts from a built-in list of repair queries. To prioritise a different list, add a `GUIDE_SCOUT_KEYWORDS` text binding in the Worker's `env` block in [cloudflare.config.ts](../cloudflare.config.ts), for example `GUIDE_SCOUT_KEYWORDS: bindings.text("drawer won’t close, lunettes qui glissent")`. Separate phrases with commas or newlines. The scout considers up to 12 distinct phrases per run.
+
+It filters exact matches against saved guides, the local catalog, the new bilingual editorial topics and recent completed research. It asks web search to check related English and French symptom queries and common follow-up questions, then selects one uncovered intent. If the seeds are exhausted or none produces a suitable topic, it broadens discovery. wikiHow, iFixit and public search signals help identify topics. Manufacturer guidance and other authoritative sources support the procedure. The run log stores the chosen keyword, related phrases and qualitative evidence for editorial review.
+
 The scout prefers general, beginner-friendly repairs and skips duplicate, highly specific, unsafe, or insufficiently sourced topics. It must not invent exact part dimensions, retailer stock, products, prices, or purchase links. Step count follows the complete safe procedure; the 20-step ceiling bounds text output but is never a target. Guides with more than 10 steps keep all written instructions while only their first 10 steps are illustrated. OpenAI search and image generation consume the configured API account; the weekly schedule, one-topic limit, and 11-image cap (cover included) bound each run.
 
 ## Required setup
@@ -27,4 +33,3 @@ The existing `guide-localizations` table and private `guide-illustrations` Stora
 5. Only after that review, change the guide's `status` from `draft` to `published`. The public guide detail page then displays its cited sources.
 
 Runs with `skipped` did not create a guide. Runs with `failed` need investigation; a partially written guide remains a private draft and is never published automatically.
-

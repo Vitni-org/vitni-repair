@@ -9,6 +9,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getRepairSector, repairSectors } from "@/lib/repair-sectors";
 import { getLocalizedSectors } from "@/lib/catalog-localization";
 import { searchGuides } from "@/lib/guide-repository";
+import { learningGuides } from "@/lib/learning-guides";
 import { createBreadcrumbList, createFaqPage, createOrganization, serializeJsonLd } from "@/lib/structured-data";
 
 export const runtime = "nodejs";
@@ -52,6 +53,8 @@ export default async function RepairSectorPage({ params }: { params: Promise<{ l
   const canonicalSector = getRepairSector(slug);
   const sector = getLocalizedSectors(locale).find((item) => item.slug === slug);
   if (!canonicalSector || !sector) notFound();
+  const language = locale === "fr" ? "fr" : "en";
+  const sectorAdvice = learningGuides.filter((guide) => guide.sector === canonicalSector.label);
   const t = await getTranslations({ locale, namespace: "sectorPage" });
   const common = await getTranslations({ locale, namespace: "common" });
   const page = await searchGuides({ sector: canonicalSector.label, limit: 24, locale });
@@ -117,6 +120,18 @@ export default async function RepairSectorPage({ params }: { params: Promise<{ l
         </div>
       </header>
 
+      {sectorAdvice.length > 0 && (
+        <section className="learning-teaser" aria-labelledby="sector-advice-title">
+          <h2 id="sector-advice-title">{language === "fr" ? "Diagnostiquer une panne courante" : "Troubleshoot a common problem"}</h2>
+          <div className="learning-teaser__links">
+            {sectorAdvice.map((guide) => (
+              <Link href={`/learn/${guide.slug}/`} key={guide.slug}>
+                {guide[language].title} →
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <section aria-labelledby="sector-guides-title" className="sector-page__library">
         <div className="guide-detail-section-heading">
           <p className="eyebrow">{t("startingPoints")}</p>
