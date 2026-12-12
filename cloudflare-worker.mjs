@@ -12,7 +12,7 @@ const runtimeEnvironmentBindings = [
   "SUPABASE_URL",
 ];
 
-export default {
+const worker = {
   fetch(request, env, ctx) {
     for (const name of runtimeEnvironmentBindings) {
       const value = env[name];
@@ -21,4 +21,16 @@ export default {
 
     return vinextHandler.fetch(request, env, ctx);
   },
+  async scheduled({ scheduledTime }, _env, ctx) {
+    try {
+      await ctx.exports.WeeklyGuideScout.create({
+        id: `guide-scout-${scheduledTime}`,
+        params: { scheduledTime },
+      });
+    } catch (error) {
+      if (!(error instanceof Error) || !error.message.includes("(instance.already_exists)")) throw error;
+    }
+  },
 };
+
+export default worker;

@@ -670,7 +670,7 @@ export class WeeklyGuideScout extends WorkflowEntrypoint {
   async run(event, step) {
     const env = this.env;
     requireEnv(env);
-    const scheduledTime = Number(event.schedule?.scheduledTime || Date.now());
+    const scheduledTime = Number(event.schedule?.scheduledTime ?? event.payload?.scheduledTime ?? Date.now());
     const scheduledAt = new Date(scheduledTime).toISOString();
     const runId = `guide-scout-${scheduledAt.replace(/[-:.TZ]/g, "").slice(0, 12)}`;
     const run = await workflowStep(step, "initialize weekly guide run", () => registerRun(env, runId, scheduledAt));

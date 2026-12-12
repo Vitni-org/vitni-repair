@@ -1,6 +1,6 @@
 # Weekly guide scout
 
-Vitni's Cloudflare Worker starts one durable guide-scout Workflow every Monday at 08:00 UTC, with concurrency limited to one run. Each run researches one repair intent, saves a bilingual English/French draft with 3–20 quality-driven written steps, and generates a cover plus images for up to the first 10 steps. The run is limited to 11 generated images total, and guide status always remains `draft`.
+Vitni's Cloudflare Worker uses a Cron Trigger to start one durable guide-scout Workflow every Monday at 08:00 UTC, with concurrency limited to one run. Each run researches one repair intent, saves a bilingual English/French draft with 3–20 quality-driven written steps, and generates a cover plus images for up to the first 10 steps. The run is limited to 11 generated images total, and guide status always remains `draft`. Workflow logs use Cloudflare's default retention for the account plan. Run and review records are stored in Supabase.
 
 ## Research limits
 
