@@ -20,7 +20,8 @@ export type GuideSector =
 export type SafePageView = {
   page_path: string;
   page_title: string;
-  page_type: "home" | "guide_library" | "guide_detail" | "story_detail" | "partner_page" | "other";
+  language: "en" | "fr";
+  page_type: "home" | "guide_library" | "guide_detail" | "story_detail" | "partner_page" | "learning_library" | "learning_detail" | "other";
 };
 
 export type AnalyticsEventPayloads = {
@@ -104,29 +105,28 @@ export function subscribeAnalyticsConsent(onChange: () => void): () => void {
 }
 
 export function getSafePageView(pathname: string): SafePageView {
-  const normalized = pathname.split("?")[0] || "/";
-  const path = normalized === "/" ? "/" : `${normalized.replace(/\/+$/, "")}/`;
+  const normalized = pathname.split(/[?#]/)[0] || "/";
+  const language = normalized === "/fr" || normalized.startsWith("/fr/") ? "fr" : "en";
+  const prefix = language === "fr" ? "/fr" : "";
+  const unlocalized = normalized.slice(prefix.length) || "/";
+  const path = unlocalized === "/" ? "/" : `${unlocalized.replace(/\/+$/, "")}/`;
+  const view = (page_path: string, page_title: string, page_type: SafePageView["page_type"]): SafePageView => ({
+    page_path: `${prefix}${page_path}`,
+    page_title,
+    page_type,
+    language,
+  });
 
-  if (path === "/") {
-    return { page_path: "/", page_title: "Vitni", page_type: "home" };
-  }
-  if (path === "/guides/") {
-    return { page_path: "/guides/", page_title: "Repair library", page_type: "guide_library" };
-  }
-  if (/^\/guides\/sector\/[^/]+\/$/.test(path)) {
-    return { page_path: "/guides/sector/[sector]/", page_title: "Repair sector", page_type: "guide_library" };
-  }
-  if (/^\/guides\/[^/]+\/$/.test(path)) {
-    return { page_path: "/guides/[guide]/", page_title: "Repair guide", page_type: "guide_detail" };
-  }
-  if (/^\/stories\/[^/]+\/$/.test(path)) {
-    return { page_path: "/stories/[story]/", page_title: "Repair story", page_type: "story_detail" };
-  }
-  if (path === "/partners/") {
-    return { page_path: "/partners/", page_title: "Partner with Vitni", page_type: "partner_page" };
-  }
+  if (path === "/") return view("/", "Vitni", "home");
+  if (path === "/guides/") return view("/guides/", "Repair library", "guide_library");
+  if (/^\/guides\/sector\/[^/]+\/$/.test(path)) return view("/guides/sector/[sector]/", "Repair sector", "guide_library");
+  if (/^\/guides\/[^/]+\/$/.test(path)) return view("/guides/[guide]/", "Repair guide", "guide_detail");
+  if (path === "/learn/") return view("/learn/", "Learning library", "learning_library");
+  if (/^\/learn\/[^/]+\/$/.test(path)) return view("/learn/[article]/", "Learning guide", "learning_detail");
+  if (/^\/stories\/[^/]+\/$/.test(path)) return view("/stories/[story]/", "Repair story", "story_detail");
+  if (path === "/partners/") return view("/partners/", "Partner with Vitni", "partner_page");
 
-  return { page_path: "/[page]/", page_title: "Vitni page", page_type: "other" };
+  return view("/[page]/", "Vitni page", "other");
 }
 
 export function getSafePageReferrer(referrer: string, currentOrigin: string): string {
