@@ -10,6 +10,7 @@ import { getRepairSector, repairSectors } from "@/lib/repair-sectors";
 import { getLocalizedSectors } from "@/lib/catalog-localization";
 import { searchGuides } from "@/lib/guide-repository";
 import { learningGuides } from "@/lib/learning-guides";
+import { getCuratedGuide } from "@/lib/content";
 import { createBreadcrumbList, createFaqPage, createOrganization, serializeJsonLd } from "@/lib/structured-data";
 
 export const runtime = "nodejs";
@@ -54,7 +55,9 @@ export default async function RepairSectorPage({ params }: { params: Promise<{ l
   const sector = getLocalizedSectors(locale).find((item) => item.slug === slug);
   if (!canonicalSector || !sector) notFound();
   const language = locale === "fr" ? "fr" : "en";
-  const sectorAdvice = learningGuides.filter((guide) => guide.sector === canonicalSector.label);
+  const sectorAdvice = learningGuides.filter(
+    (guide) => (guide.sector ?? (guide.relatedGuide ? getCuratedGuide(guide.relatedGuide)?.sector : undefined)) === canonicalSector.label,
+  );
   const t = await getTranslations({ locale, namespace: "sectorPage" });
   const common = await getTranslations({ locale, namespace: "common" });
   const page = await searchGuides({ sector: canonicalSector.label, limit: 24, locale });
@@ -67,6 +70,7 @@ export default async function RepairSectorPage({ params }: { params: Promise<{ l
         "@type": "CollectionPage",
         name: t("metaTitle", { sector: sector.label }),
         description: sector.description,
+        relatedLink: sectorAdvice.map((guide) => `${base}${prefix}/learn/${guide.slug}/`),
         url: `${base}${prefix}/guides/sector/${slug}/`,
         inLanguage: locale,
         mainEntity: {
@@ -126,7 +130,8 @@ export default async function RepairSectorPage({ params }: { params: Promise<{ l
           <div className="learning-teaser__links">
             {sectorAdvice.map((guide) => (
               <Link href={`/learn/${guide.slug}/`} key={guide.slug}>
-                {guide[language].title} →
+                <span>{guide[language].title} →</span>
+                <small className="block font-normal">{guide[language].description}</small>
               </Link>
             ))}
           </div>
