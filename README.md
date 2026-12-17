@@ -38,6 +38,23 @@ pnpm deploy:vinext
 
 Sign in first with `cf auth login`. Before attaching `vitni.cc`, configure the Worker secrets `OPENAI_API_KEY`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` in Cloudflare. Add `PUBLIC_SITE_URL=https://vitni.cc` as a Worker variable. Partner email notifications use Resend: add `RESEND_API_KEY` as a Worker secret and `PARTNER_INQUIRY_FROM_EMAIL` as a Worker variable after verifying the sender domain in Resend. Enquiries continue to be saved in Supabase if email delivery is not configured; the form then offers a direct email fallback. The local `.env` is not uploaded by these commands; never commit secret values. If Supabase isn't configured, the site falls back to its curated guides and generated guides are not saved to the shared library.
 
+## Automatic Cloudflare deployments
+
+Cloudflare Workers Builds is connected to this repository. It deploys the existing `repairlens` Worker on pushes to `main` and creates isolated Worker Previews for pull requests and their updates. GitHub Actions runs the SEO smoke checks independently; do not add a competing deployment workflow.
+
+Native Workers Builds configuration:
+
+| Setting | Production | Preview |
+| --- | --- | --- |
+| Branch | `main` | Pull request branch |
+| Build command | `pnpm typecheck && pnpm build:vinext` | `pnpm typecheck` |
+| Deploy command | `pnpm deploy:vinext` | `pnpm dlx cf@1.0.0 previews deploy` |
+| Node version | 22 | 22 |
+
+The Cloudflare dashboard reports build status and preview URLs. Preview HTML receives `X-Robots-Tag: noindex, nofollow`, disables analytics, and does not configure the production domain or scheduled Workflow. Preview URLs remain public unless separately protected by Cloudflare Access. Never add production Supabase, OpenAI or Resend credentials to preview settings; use curated content or isolated staging credentials.
+
+After a merge, check the Cloudflare deployment status and smoke-test the homepage and sitemap. If Cloudflare loses repository authorization, reconnect the existing Worker under Settings → Builds. See [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) and [Worker Previews](https://developers.cloudflare.com/workers/previews/).
+
 ## Environment
 
 ```dotenv
