@@ -525,8 +525,8 @@ export const moreDemandRepairGuides = [
     additionalSources: [{ publisher: "Apple", title: "If your left or right AirPod isn’t working", url: "https://support.apple.com/en-us/100494" }],
     relatedLinks: [{ href: "/learn/phone-not-charging/", en: "Check a phone that won’t charge", fr: "Vérifier un téléphone qui ne charge plus" }],
     en: {
-      title: "Headphones only work on one side? Check the source and connection",
-      description: "Find out why one wired headphone or wireless earbud is silent before buying replacement parts.",
+      title: "Headphones only work on one side? Troubleshooting guide",
+      description: "One headphone or earbud not working? Check audio balance, cable or Bluetooth connection, battery charge and the speaker mesh before replacing it.",
       answer:
         "If only one side plays, centre the audio balance and try the headphones with another compatible device. For wired models, reseat the plug and test a different removable cable if you have one. For wireless earbuds, confirm both show a charge and clean the mesh only as the maker directs.",
       sections: [
@@ -556,8 +556,8 @@ export const moreDemandRepairGuides = [
       ],
     },
     fr: {
-      title: "Casque ou écouteurs : que faire quand un côté ne fonctionne plus ?",
-      description: "Identifiez la cause d’un écouteur muet en vérifiant la source audio, la fiche, le câble ou la charge.",
+      title: "Casque ou écouteur qui ne fonctionne que d’un côté : que faire ?",
+      description: "Un écouteur ne fonctionne plus ? Vérifiez la balance audio, le câble ou le Bluetooth, la charge et la grille avant de remplacer votre casque.",
       answer:
         "Si le son ne sort que d’un côté, recentrez la balance audio et essayez le casque sur un autre appareil compatible. Pour un modèle filaire, rebranchez la fiche et essayez un autre câble amovible si possible. Pour des écouteurs sans fil, vérifiez la charge de chaque écouteur et ne nettoyez la grille que selon la méthode du fabricant.",
       sections: [

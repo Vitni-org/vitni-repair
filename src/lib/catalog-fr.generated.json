@@ -482,8 +482,8 @@
     },
     "remote-batteries": {
       "id": "remote-batteries",
-      "title": "Changer les piles d'une télécommande TV",
-      "desc": "Remplacez les piles d'une télécommande en respectant le type et la polarité indiqués à l'intérieur de son compartiment.",
+      "title": "Comment changer les piles d’une télécommande TV ?",
+      "desc": "Télécommande TV qui ne répond plus ? Ouvrez le compartiment, identifiez le bon type de piles, respectez la polarité et testez la télécommande.",
       "stepTitles": [
         "Ouvrir le couvercle des piles",
         "Vérifier l’étiquette des piles",
