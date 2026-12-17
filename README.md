@@ -38,6 +38,21 @@ pnpm deploy:vinext
 
 Sign in first with `cf auth login`. Before attaching `vitni.cc`, configure the Worker secrets `OPENAI_API_KEY`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` in Cloudflare. Add `PUBLIC_SITE_URL=https://vitni.cc` as a Worker variable. Partner email notifications use Resend: add `RESEND_API_KEY` as a Worker secret and `PARTNER_INQUIRY_FROM_EMAIL` as a Worker variable after verifying the sender domain in Resend. Enquiries continue to be saved in Supabase if email delivery is not configured; the form then offers a direct email fallback. The local `.env` is not uploaded by these commands; never commit secret values. If Supabase isn't configured, the site falls back to its curated guides and generated guides are not saved to the shared library.
 
+## Automatic Cloudflare deployments
+
+The GitHub Actions workflow `.github/workflows/cloudflare-deploy.yml` deploys an isolated Worker Preview for same-repository pull requests (opened, reopened, synchronized or marked ready) and deploys the existing `repairlens` production Worker when commits reach `main`. Fork pull requests do not receive deployment credentials. The preview URL is posted on the pull request after an HTTP and noindex check. Production is smoke-tested at `https://vitni.cc/` and `/sitemap.xml`.
+
+One-time GitHub setup:
+
+1. Under Settings → Environments, create `cloudflare-preview` and `cloudflare-production`. Restrict production deployment branches to `main`.
+2. In each environment add a variable `CLOUDFLARE_ACCOUNT_ID` and a secret `CLOUDFLARE_API_TOKEN`. Use separately scoped Cloudflare API tokens authorized to deploy the corresponding Worker / Worker Previews; production may also need permissions for the existing domain and Workflow configuration. Never put tokens in source control.
+3. Keep production runtime secrets in Cloudflare. Do not copy production Supabase, OpenAI or Resend credentials to previews. The preview can use curated content without credentials; configure separate staging credentials only when testing integrations.
+4. Merge the deployment workflow, verify the first production run and reopen or update an existing same-repository PR to test its preview. Require the preview job and SEO checks through GitHub branch protection for trusted same-repository contributions if desired (fork PRs will need a separate policy).
+
+Preview deployments use Cloudflare's documented `cf previews deploy` command with CLI 1.0.0, installed on demand; the existing production deployment command and locked application dependencies are unchanged. Preview URLs remain public unless protected using Cloudflare Access. Preview HTML receives `X-Robots-Tag: noindex, nofollow`, disables analytics, and does not configure production custom domains or scheduled Workflows.
+
+Use either this GitHub Actions workflow or Cloudflare's native Git integration, not both, to avoid duplicate deployments. If moving to native Workers Builds, reconnect the Cloudflare GitHub app, select this repository and the `main` production branch, enable Worker Previews, and verify both build commands before disabling the Actions workflow. See [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) and [Worker Previews](https://developers.cloudflare.com/workers/previews/).
+
 ## Environment
 
 ```dotenv
