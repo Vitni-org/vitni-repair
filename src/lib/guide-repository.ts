@@ -45,6 +45,19 @@ export const getGuide = cache(async (slug: string, locale: Locale | string = "en
   return getCuratedGuide(slug, locale);
 });
 
+// Read saved translations without generating content during English metadata or sitemap requests.
+export const hasFrenchGuideTranslation = cache(async (slug: string): Promise<boolean> => {
+  if (isGuideStoreConfigured()) {
+    try {
+      const row = await getPublicGuideBySlug(slug);
+      if (row && (await getGuideLocalization(row.id, "fr"))) return true;
+    } catch (error) {
+      console.warn("Could not verify French guide translation.", error);
+    }
+  }
+  return getCuratedGuide(slug, "fr")?.contentLocale === "fr";
+});
+
 export const getUnlistedGuide = cache(async (token: string, locale: Locale | string = "en"): Promise<RepairGuide | null> => {
   if (!isGuideStoreConfigured()) return null;
   const row = await getUnlistedGuideByToken(token);
