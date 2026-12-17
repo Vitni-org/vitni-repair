@@ -3618,3 +3618,38 @@ p {
     min-height: 18rem;
   }
 }
+
+
+/* Keep the repair checklist reachable while working from a phone. */
+.guide-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.guide-jump-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--forest);
+  background: var(--warm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.guide-jump-links a:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+.guide-before-steps {
+  margin-bottom: 1.5rem;
+}
+#guide-safety,
+#guide-tools,
+#guide-parts,
+#steps-title,
+#guide-sources {
+  scroll-margin-top: 7rem;
+}
