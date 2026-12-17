@@ -25,6 +25,7 @@ type LearningGuideCopy = {
 export const learningGuides: LearningGuide[] = [
   {
     slug: "why-bike-tyre-keeps-going-flat",
+    sector: "Bikes & mobility",
     relatedGuide: "bike-flat",
     source: {
       title: "Tire and Tube Removal and Installation",
@@ -98,6 +99,7 @@ export const learningGuides: LearningGuide[] = [
   },
   {
     slug: "repair-torn-clothing-seam",
+    sector: "Clothing & textiles",
     relatedGuide: "seam",
     source: {
       title: "How to Sew a Seam That Has Ripped with a Backstitch",
@@ -169,6 +171,7 @@ export const learningGuides: LearningGuide[] = [
   },
   {
     slug: "adjust-loose-cabinet-door-hinge",
+    sector: "Home fixtures",
     relatedGuide: "cabinet-hinge",
     source: {
       title: "Hinges — Adjustments",
@@ -241,6 +244,7 @@ export const learningGuides: LearningGuide[] = [
   },
   {
     slug: "clean-removable-vacuum-filter",
+    sector: "Appliances & electronics",
     relatedGuide: "vacuum-filter",
     source: { title: "Vacuum filter care", publisher: "Dyson", url: "https://www.dyson.com/support/vacuum-cleaners/cordless/filter-care" },
     en: {
@@ -308,6 +312,7 @@ export const learningGuides: LearningGuide[] = [
   },
   {
     slug: "zipper-separates-after-closing",
+    sector: "Clothing & textiles",
     relatedGuide: "zipper",
     source: {
       title: "Plastic Tooth Zipper Issue Diagnosis",
@@ -381,6 +386,7 @@ export const learningGuides: LearningGuide[] = [
   },
   {
     slug: "washing-machine-not-draining",
+    sector: "Appliances & electronics",
     relatedGuide: "washer-not-draining",
     source: {
       title: "Washing Machine Not Draining",
@@ -450,6 +456,7 @@ export const learningGuides: LearningGuide[] = [
   },
   {
     slug: "bike-chain-skips-under-load",
+    sector: "Bikes & mobility",
     relatedGuide: "bike-chain-care",
     source: {
       title: "When to Replace a Worn Chain",
@@ -523,6 +530,7 @@ export const learningGuides: LearningGuide[] = [
   },
   {
     slug: "dripping-tap-cartridge-or-washer",
+    sector: "Home fixtures",
     relatedGuide: "fix-dripping-tap",
     source: {
       title: "DIY Home Improvement with Moen",
