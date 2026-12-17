@@ -594,6 +594,83 @@ export const learningGuides: LearningGuide[] = [
       ],
     },
   },
+  {
+    slug: "why-water-bottle-gasket-keeps-falling-out",
+    sector: "Kitchen & household",
+    relatedGuide: "bottle-lid-seal",
+    datePublished: "2026-12-17",
+    expertReviewed: false,
+    source: {
+      title: "How to Clean Your Flip Sip Cap",
+      publisher: "Hydro Flask",
+      url: "https://www.hydroflask.com/blog/clean-care/how-to-clean-your-flip-sip-cap",
+    },
+    additionalSources: [
+      {
+        title: "Frequently Asked Questions",
+        publisher: "Owala",
+        url: "https://checkout.owalalife.com/pages/faq",
+      },
+    ],
+    en: {
+      title: "Why does my water bottle gasket keep falling out?",
+      description: "Check the lid model, gasket orientation and condition before reseating a loose silicone seal or buying a replacement.",
+      answer: "A removable gasket may fall out if it is seated incorrectly, distorted or incompatible with the lid. Check the exact model and the maker’s installation instructions. If the seal is damaged or no longer fits, use an approved replacement rather than glue or a generic ring.",
+      sections: [
+        {
+          heading: "Identify the seal and lid",
+          text: "Empty the bottle and check the lid’s model. Only remove parts the manufacturer identifies as removable. Owala describes a pull tab on its removable spout gasket; Hydro Flask illustrates a different assembly for its Flip Sip Cap. Neither procedure is universal.",
+        },
+        {
+          heading: "Check orientation and condition",
+          text: "Look for tears, distortion and residue in the seating groove. Follow the specific cleaning and refitting instructions. Hydro Flask shows how its Flip Sip Cap seal tabs fit the cap. A seal that does not seat securely should not be forced or stretched.",
+        },
+        {
+          heading: "Check for leaks",
+          text: "If the lid is designed to be leakproof when inverted, test it over a sink with a little room-temperature water. If the lid is cracked or still leaks, stop using it and contact the maker for a compatible gasket or replacement lid.",
+        },
+      ],
+      questions: [
+        {
+          question: "Can I use a generic silicone ring?",
+          answer: "Only use a food-contact-safe part approved for the exact lid model. Similar size or appearance does not establish compatibility.",
+        },
+        {
+          question: "Should I glue a loose gasket in place?",
+          answer: "Do not glue a removable food-contact seal. Follow the maker’s instructions and replace damaged or incompatible parts.",
+        },
+      ],
+    },
+    fr: {
+      title: "Pourquoi le joint de ma gourde tombe-t-il sans cesse ?",
+      description: "Vérifiez le modèle du bouchon, le sens et l’état du joint en silicone avant de le remettre ou de le remplacer.",
+      answer: "Un joint amovible peut tomber s’il est mal positionné, déformé ou incompatible avec le bouchon. Consultez la notice du modèle exact. Si le joint est abîmé ou ne tient plus correctement, utilisez une pièce approuvée plutôt que de la colle ou un anneau générique.",
+      sections: [
+        {
+          heading: "Identifier le joint et le bouchon",
+          text: "Videz la gourde et repérez le modèle du bouchon. Retirez uniquement les pièces prévues à cet effet. Owala décrit une languette sur son joint de bec amovible ; Hydro Flask présente un autre montage pour son bouchon Flip Sip. Ces méthodes ne sont pas universelles.",
+        },
+        {
+          heading: "Vérifier le sens et l’état du joint",
+          text: "Examinez les déchirures, les déformations et les résidus dans la rainure. Suivez la notice de nettoyage et de remontage. Hydro Flask montre comment les languettes du joint se placent dans son bouchon Flip Sip. Ne forcez pas et n’étirez pas un joint qui ne tient pas.",
+        },
+        {
+          heading: "Vérifier l’étanchéité",
+          text: "Si le bouchon est prévu pour rester étanche à l’envers, testez-le au-dessus d’un évier avec un peu d’eau à température ambiante. Si le bouchon est fissuré ou fuit encore, cessez de l’utiliser et demandez au fabricant un joint ou un bouchon compatible.",
+        },
+      ],
+      questions: [
+        {
+          question: "Puis-je utiliser un joint générique en silicone ?",
+          answer: "Utilisez uniquement une pièce apte au contact alimentaire approuvée pour le modèle exact. La taille ou l’apparence ne suffisent pas à établir la compatibilité.",
+        },
+        {
+          question: "Puis-je coller le joint qui tombe ?",
+          answer: "Ne collez pas un joint amovible en contact avec les aliments. Suivez la notice et remplacez les pièces abîmées ou incompatibles.",
+        },
+      ],
+    },
+  },
   ...demandRepairGuides,
 ];
 

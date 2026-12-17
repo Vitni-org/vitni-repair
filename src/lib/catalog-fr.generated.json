@@ -704,8 +704,8 @@
     },
     "bottle-lid-seal": {
       "id": "bottle-lid-seal",
-      "title": "Remplacer le joint du bouchon d’une bouteille réutilisable",
-      "desc": "Remettez en place ou remplacez un joint amovible de bouteille par un joint alimentaire adapté qui s’ajuste exactement au bouchon.",
+      "title": "Gourde qui fuit : remettre ou remplacer le joint du bouchon",
+      "desc": "Joint de gourde qui tombe ou bouchon qui fuit ? Vérifiez le modèle, remettez le joint en place ou choisissez un joint alimentaire compatible.",
       "stepTitles": [
         "Vérifier la bouteille et le bouchon",
         "Retirer délicatement le joint",
@@ -716,7 +716,7 @@
         "Videz la bouteille et ne séparez que les parties du bouchon que le fabricant indique comme amovibles. N’utilisez pas ce guide pour une bouteille sous pression ou isotherme avec un corps endommagé.",
         "Sortez le joint desserré ou endommagé avec des doigts propres. Ne le coupez pas, ne l’étirez pas et éloignez-le des enfants et des animaux domestiques.",
         "Choisissez un joint conforme au modèle exact et à la rainure du bouchon. Utilisez un produit alimentaire approuvé pour cette bouteille ; ne remplacez pas par un anneau générique qui ressemble seulement au joint.",
-        "Pressez le joint propre et sec uniformément dans sa rainure. Fermez la bouteille vide, retournez-la au-dessus d’un évier et vérifiez qu’elle ne fuit pas avant de l’utiliser avec une boisson."
+        "Remettez le joint propre dans le sens indiqué par le fabricant. Si le bouchon est conçu pour rester étanche à l’envers, fermez la gourde avec un peu d’eau à température ambiante et testez-la au-dessus d’un évier. Si elle fuit encore, cessez de l’utiliser."
       ],
       "safety": "N’utilisez pas un bouchon fissuré, un joint inconnu non alimentaire, ou une bouteille qui fuit encore après remontage. Respectez les conseils de nettoyage et de remplacement du fabricant.",
       "tools": [
