@@ -12,7 +12,7 @@
 
 | Event                    | Trigger                                                                | Allowed properties                                                                           |
 | ------------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `page_view`              | Initial load and App Router pathname change                            | `page_path`, `page_title`, `page_type`, sanitized `page_location`, sanitized `page_referrer` |
+| `page_view`              | Initial load and App Router pathname change                            | `page_path`, `page_title`, `page_type`, `language` (`en` or `fr`), sanitized `page_location`, sanitized `page_referrer` |
 | `repair_flow_opened`     | Repair CTA in the hero, navigation, or footer                          | `location`: `home_hero`, `site_nav`, `footer`                                                |
 | `guide_library_opened`   | Guide-library CTA in the hero, promo, navigation, or footer            | `location`: `home_hero`, `home_promo`, `site_nav`, `footer`                                  |
 | `community_help_opened`  | Community CTA, map, directory, or venue link                           | `link_type`: `cta`, `map`, `directory`, `venue`                                              |
@@ -25,7 +25,11 @@
 
 ## Page sanitization
 
-Page paths are rebuilt from route templates. Guide detail pages report `/guides/[guide]/`; story detail pages report `/stories/[story]/`; the guide library and home use their fixed paths. Any other route reports `/[page]/`. `page_location` is the current origin plus this approved path. Internal referrers use the same route mapping; external referrers are reduced to their origin. Query strings, hashes, guide/story slugs, and generated repair tokens are excluded.
+Page paths are rebuilt from route templates. Guide detail pages report `/guides/[guide]/`; story detail pages report `/stories/[story]/`; the guide library and home use their fixed paths. Learning pages use `/learn/` and `/learn/[article]/`. French pages retain the fixed `/fr` prefix. Unknown paths (including private repair tokens) use `/[page]/` or `/fr/[page]/`. `page_location` is the current origin plus this approved path. Internal referrers use the same route mapping; external referrers are reduced to their origin. Query strings, hashes, guide/story slugs, and generated repair tokens are excluded.
+
+## Organic acquisition reporting
+
+In GA4, compare session source/medium and landing page template by language, then guide detail and learning detail page views, repair request starts, and community help clicks. These are aggregate journey indicators, not verified physical repair completions. Register `language` and `page_type` as event-scoped custom dimensions if needed. Do not send raw landing URLs, private slugs, or search terms.
 
 ## Never collect
 
