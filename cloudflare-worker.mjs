@@ -13,13 +13,24 @@ const runtimeEnvironmentBindings = [
 ];
 
 const worker = {
-  fetch(request, env, ctx) {
+  async fetch(request, env, ctx) {
     for (const name of runtimeEnvironmentBindings) {
       const value = env[name];
       if (typeof value === "string") process.env[name] = value;
     }
 
-    return vinextHandler.fetch(request, env, ctx);
+    const response = await vinextHandler.fetch(request, env, ctx);
+    // Worker Preview URLs are public; keep duplicate pages out of search indexes.
+    if (new URL(request.url).hostname.endsWith(".workers.dev")) {
+      const headers = new Headers(response.headers);
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
+    }
+    return response;
   },
   async scheduled({ scheduledTime }, _env, ctx) {
     try {
