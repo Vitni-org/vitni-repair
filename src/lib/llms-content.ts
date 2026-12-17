@@ -4,6 +4,7 @@ import { searchGuides } from "@/lib/guide-repository";
 import { getLocalizedSectors } from "@/lib/catalog-localization";
 import type { Locale } from "@/i18n/routing";
 import { learningGuides } from "@/lib/learning-guides";
+import { getRepairCitations } from "@/lib/repair-citations";
 
 const origin = (process.env.PUBLIC_SITE_URL || "https://vitni.cc").replace(/\/$/, "");
 const route = (locale: Locale, path: string) => `${origin}${locale === "fr" ? "/fr" : ""}${path}`;
@@ -21,7 +22,7 @@ async function readGuides(locale: Locale, maxPages: number) {
   } catch {
     // Keep the agent index useful while shared guide storage is unavailable.
   }
-  return guides.filter((guide) => guide.visibility === "public");
+  return guides.filter((guide) => guide.visibility === "public" && (locale !== "fr" || guide.contentLocale === "fr"));
 }
 
 export async function createLlmsIndex(locale: Locale = "en", full = false) {
@@ -131,8 +132,10 @@ See [llms-full.txt](${basePath("/llms-full.txt")}), [sitemap.xml](${origin}/site
 
   const guideText = guides
     .map((guide) => {
+      const sources = getRepairCitations(guide).map(({ publisher, title, url }) => `- [${publisher} · ${title}](${url})`).join("\n");
+      const provenance = guide.source === "curated" ? (french ? "Guide éditorial" : "Editorial guide") : (french ? "Guide communautaire assisté par IA" : "Community guide assisted by AI");
       const steps = guide.steps.map((step, index) => `  ${index + 1}. ${step.title}: ${step.instruction}`).join("\n");
-      return `## ${guide.title}\nURL: ${basePath(`/guides/${guide.slug}/`)}\n${french ? "Secteur" : "Sector"}: ${guide.sector}\n${french ? "Niveau" : "Level"}: ${guide.level}\n${french ? "Durée estimée" : "Estimated time"}: ${guide.time}\n${french ? "Description" : "Description"}: ${guide.desc}\n${french ? "Sécurité" : "Safety"}: ${guide.safetyNotes}\n${french ? "Outils" : "Tools"}: ${guide.tools.join(", ") || (french ? "Aucun indiqué" : "None listed")}\n${french ? "Pièces" : "Parts"}: ${guide.parts.map((part) => [part.name, part.details].filter(Boolean).join(" — ")).join("; ") || (french ? "Aucune indiquée" : "None listed")}\n${french ? "Étapes" : "Steps"}:\n${steps}`;
+      return `## ${guide.title}\nURL: ${basePath(`/guides/${guide.slug}/`)}\n${french ? "Secteur" : "Sector"}: ${guide.sector}\n${french ? "Niveau" : "Level"}: ${guide.level}\n${french ? "Durée estimée" : "Estimated time"}: ${guide.time}\n${french ? "Description" : "Description"}: ${guide.desc}\n${french ? "Sécurité" : "Safety"}: ${guide.safetyNotes}\n${french ? "Outils" : "Tools"}: ${guide.tools.join(", ") || (french ? "Aucun indiqué" : "None listed")}\n${french ? "Pièces" : "Parts"}: ${guide.parts.map((part) => [part.name, part.details].filter(Boolean).join(" — ")).join("; ") || (french ? "Aucune indiquée" : "None listed")}\n${french ? "Étapes" : "Steps"}:\n${steps}\n${french ? "Provenance" : "Provenance"}: ${provenance}\n${sourceLabel}:\n${sources || (french ? "Aucune source indiquée" : "No sources listed")}`;
     })
     .join("\n\n");
   const storyText = stories

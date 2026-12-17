@@ -16,6 +16,7 @@ import { repairSectorByLabel } from "@/lib/repair-sectors";
 import { localizedLevel, localizedSectorLabel } from "@/lib/catalog-localization";
 import { createBreadcrumbList, createOrganization, serializeJsonLd } from "@/lib/structured-data";
 import { learningGuides } from "@/lib/learning-guides";
+import { getRepairCitations } from "@/lib/repair-citations";
 
 export const runtime = "nodejs";
 
@@ -67,7 +68,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
   const origin = (process.env.PUBLIC_SITE_URL || "https://vitni.cc").replace(/\/$/, "");
   const imageUrl = new URL(artwork.src, origin).href;
   const relatedLearningGuide = learningGuides.find((item) => item.relatedGuide === guide.slug);
-  const researchSources = guide.sources?.length ? guide.sources : relatedLearningGuide ? [relatedLearningGuide.source] : [];
+  const researchSources = getRepairCitations(guide);
   const guideStructuredData =
     guide.safety === "safe_diy"
       ? {
@@ -143,8 +144,8 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
             <strong>
               {guide.source === "curated"
                 ? locale === "fr"
-                  ? "Relu par un expert"
-                  : "Expert reviewed"
+                  ? "Guide éditorial"
+                  : "Editorial guide"
                 : locale === "fr"
                   ? "Partagé par la communauté · assisté par IA"
                   : "Community shared · AI assisted"}
