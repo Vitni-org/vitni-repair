@@ -40,18 +40,20 @@ Sign in first with `cf auth login`. Before attaching `vitni.cc`, configure the W
 
 ## Automatic Cloudflare deployments
 
-The GitHub Actions workflow `.github/workflows/cloudflare-deploy.yml` deploys an isolated Worker Preview for same-repository pull requests (opened, reopened, synchronized or marked ready) and deploys the existing `repairlens` production Worker when commits reach `main`. Fork pull requests do not receive deployment credentials. The preview URL is posted on the pull request after an HTTP and noindex check. Production is smoke-tested at `https://vitni.cc/` and `/sitemap.xml`.
+Cloudflare Workers Builds is connected to this repository. It deploys the existing `repairlens` Worker on pushes to `main` and creates isolated Worker Previews for pull requests and their updates. GitHub Actions runs the SEO smoke checks independently; do not add a competing deployment workflow.
 
-One-time GitHub setup:
+Native Workers Builds configuration:
 
-1. Under Settings → Environments, create `cloudflare-preview` and `cloudflare-production`. Restrict production deployment branches to `main`.
-2. In each environment add a variable `CLOUDFLARE_ACCOUNT_ID` and a secret `CLOUDFLARE_API_TOKEN`. Use separately scoped Cloudflare API tokens authorized to deploy the corresponding Worker / Worker Previews; production may also need permissions for the existing domain and Workflow configuration. Never put tokens in source control.
-3. Keep production runtime secrets in Cloudflare. Do not copy production Supabase, OpenAI or Resend credentials to previews. The preview can use curated content without credentials; configure separate staging credentials only when testing integrations.
-4. Merge the deployment workflow, verify the first production run and reopen or update an existing same-repository PR to test its preview. Require the preview job and SEO checks through GitHub branch protection for trusted same-repository contributions if desired (fork PRs will need a separate policy).
+| Setting | Production | Preview |
+| --- | --- | --- |
+| Branch | `main` | Pull request branch |
+| Build command | `pnpm typecheck && pnpm build:vinext` | `pnpm typecheck` |
+| Deploy command | `pnpm deploy:vinext` | `pnpm dlx cf@1.0.0 previews deploy` |
+| Node version | 22 | 22 |
 
-Preview deployments use Cloudflare's documented `cf previews deploy` command with CLI 1.0.0, installed on demand; the existing production deployment command and locked application dependencies are unchanged. Preview URLs remain public unless protected using Cloudflare Access. Preview HTML receives `X-Robots-Tag: noindex, nofollow`, disables analytics, and does not configure production custom domains or scheduled Workflows.
+The Cloudflare dashboard reports build status and preview URLs. Preview HTML receives `X-Robots-Tag: noindex, nofollow`, disables analytics, and does not configure the production domain or scheduled Workflow. Preview URLs remain public unless separately protected by Cloudflare Access. Never add production Supabase, OpenAI or Resend credentials to preview settings; use curated content or isolated staging credentials.
 
-Use either this GitHub Actions workflow or Cloudflare's native Git integration, not both, to avoid duplicate deployments. If moving to native Workers Builds, reconnect the Cloudflare GitHub app, select this repository and the `main` production branch, enable Worker Previews, and verify both build commands before disabling the Actions workflow. See [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) and [Worker Previews](https://developers.cloudflare.com/workers/previews/).
+After a merge, check the Cloudflare deployment status and smoke-test the homepage and sitemap. If Cloudflare loses repository authorization, reconnect the existing Worker under Settings → Builds. See [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) and [Worker Previews](https://developers.cloudflare.com/workers/previews/).
 
 ## Environment
 
