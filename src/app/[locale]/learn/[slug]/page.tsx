@@ -20,6 +20,7 @@ const labels = (locale: string) =>
         breadcrumb: "Fil d'Ariane",
         published: "Publié le",
         expertReview: "Relu par un expert",
+        sourceBased: "Guide fondé sur les sources citées",
         reviewStandards: "Comment les guides sont préparés",
       }
     : {
@@ -34,6 +35,7 @@ const labels = (locale: string) =>
         breadcrumb: "Breadcrumb",
         published: "Published",
         expertReview: "Expert reviewed",
+        sourceBased: "Guide based on the cited sources",
         reviewStandards: "How guides are prepared",
       };
 
@@ -72,10 +74,10 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
   const prefix = locale === "fr" ? "/fr" : "";
   const url = `${origin}${prefix}/learn/${slug}/`;
   const sources = [guide.source, ...(guide.additionalSources ?? [])];
-  const datePublished = guide.datePublished ?? "2026-11-30";
-  const formattedDate = new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(datePublished),
-  );
+  const datePublished = guide.datePublished;
+  const formattedDate = datePublished
+    ? new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(datePublished))
+    : undefined;
   const jsonLd = serializeJsonLd({
     "@context": "https://schema.org",
     "@graph": [
@@ -87,7 +89,7 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
         url,
         mainEntityOfPage: url,
         inLanguage: locale,
-        datePublished,
+        ...(datePublished ? { datePublished } : {}),
         author: { "@id": `${origin}/#organization` },
         publisher: { "@id": `${origin}/#organization` },
         citation: sources.map(({ url }) => url),
@@ -115,11 +117,13 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
           <p className="eyebrow">{c.hub}</p>
           <h1>{text.title}</h1>
           <p>{text.description}</p>
-          <p className="learning-date">
-            {c.published} <time dateTime={datePublished}>{formattedDate}</time>
-          </p>
+          {datePublished && (
+            <p className="learning-date">
+              {c.published} <time dateTime={datePublished}>{formattedDate}</time>
+            </p>
+          )}
           <p className="guide-provenance">
-            {guide.expertReviewed !== false && <strong>{c.expertReview}</strong>}
+            <strong>{guide.expertReviewed === true ? c.expertReview : c.sourceBased}</strong>
             <Link href="/repair-safety/">{c.reviewStandards} →</Link>
           </p>
         </header>
@@ -132,6 +136,11 @@ export default async function LearningGuidePage({ params }: { params: Promise<{ 
               {guide.source.publisher}
             </a>
           </p>
+          {guide.relatedGuide && (
+            <p className="learning-library-link">
+              <Link href={`/guides/${guide.relatedGuide}/`}>{c.repair} →</Link>
+            </p>
+          )}
         </section>
         <section aria-labelledby="learning-checks-heading">
           <h2 id="learning-checks-heading">{c.steps}</h2>
