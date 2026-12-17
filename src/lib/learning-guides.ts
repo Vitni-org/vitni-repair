@@ -32,8 +32,8 @@ export const learningGuides: LearningGuide[] = [
       url: "https://www.parktool.com/en-us/blog/repair-help/tire-and-tube-removal-and-installation",
     },
     en: {
-      title: "Why does a bike tyre keep going flat?",
-      description: "Find the cause of a repeat bicycle puncture before fitting another tube: check the tyre, rim tape, valve, and puncture pattern.",
+      title: "Bike tyre keeps going flat? Find the cause of repeat punctures",
+      description: "Bike tire or tyre keeps losing air? Use the puncture pattern to check the tube, rim tape, valve and tyre before replacing another inner tube.",
       answer:
         "A repeat flat usually means the cause is still in the tyre or wheel. Match the hole in the tube to its position in the tyre and rim, then check for embedded debris, damaged rim tape, a pinched tube, or a misaligned valve before refitting it.",
       sections: [
@@ -64,7 +64,7 @@ export const learningGuides: LearningGuide[] = [
       ],
     },
     fr: {
-      title: "Pourquoi mon pneu de vélo se dégonfle-t-il sans cesse ?",
+      title: "Pneu de vélo qui se dégonfle : causes et vérifications",
       description: "Cherchez la cause d'une crevaison répétée avant de changer la chambre à air : pneu, fond de jante, valve et forme du trou.",
       answer:
         "Une crevaison répétée indique souvent que sa cause est encore dans le pneu ou la roue. Repérez le trou sur la chambre à air, alignez-le avec le pneu et la jante, puis cherchez un débris, un fond de jante abîmé, un pincement ou une valve de travers.",
@@ -105,7 +105,7 @@ export const learningGuides: LearningGuide[] = [
       url: "https://www.ifixit.com/Guide/How+to+Sew+a+Seam+That+Has+Ripped+with+a+Backstitch/171304",
     },
     en: {
-      title: "Can a torn clothing seam be repaired by hand?",
+      title: "How to repair a torn clothing seam by hand",
       description: "Decide whether to backstitch a split seam, patch weak fabric, or take a garment to a tailor.",
       answer:
         "A short split along an existing seam can often be hand sewn if the fabric on both sides is still sound. Turn the garment inside out, align the original seam, and use small backstitches. If the fabric itself is thinning or torn, reinforce it with a patch or ask a tailor.",
@@ -244,8 +244,8 @@ export const learningGuides: LearningGuide[] = [
     relatedGuide: "vacuum-filter",
     source: { title: "Vacuum filter care", publisher: "Dyson", url: "https://www.dyson.com/support/vacuum-cleaners/cordless/filter-care" },
     en: {
-      title: "Can I wash my vacuum cleaner filter?",
-      description: "Check whether a vacuum filter is washable, clean it as instructed, and know when it is safe to reinstall.",
+      title: "How to clean a vacuum filter (washable or not)",
+      description: "Find out if your vacuum filter is washable, how to clean it safely, how long to let it dry and when to replace it. Check your model's instructions first.",
       answer:
         "Only wash a vacuum filter if your model's manual says it is washable. Remove it using the user access point, follow the maker's cleaning directions, and let it dry completely before reinstalling. Dyson specifies at least 24 hours for the washable filters in its cordless filter care guide; other models may differ.",
       sections: [
@@ -275,7 +275,7 @@ export const learningGuides: LearningGuide[] = [
       ],
     },
     fr: {
-      title: "Peut-on laver le filtre d'un aspirateur ?",
+      title: "Comment nettoyer un filtre d’aspirateur lavable ou non ?",
       description: "Vérifiez si le filtre est lavable, nettoyez-le selon la notice et attendez qu'il soit sec avant de le remettre.",
       answer:
         "Lavez un filtre uniquement si la notice de votre modèle indique qu'il est lavable. Retirez-le par l'accès prévu pour l'utilisateur, suivez les consignes de nettoyage et laissez-le sécher complètement. Dyson demande au moins 24 heures pour les filtres lavables de son guide pour aspirateurs sans fil ; d'autres modèles peuvent différer.",
