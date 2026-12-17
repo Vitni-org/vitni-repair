@@ -10,6 +10,7 @@ const runtimeEnvironmentBindings = [
   "RESEND_API_KEY",
   "SUPABASE_SERVICE_ROLE_KEY",
   "SUPABASE_URL",
+  "VITNI_PREVIEW",
 ];
 
 const worker = {
@@ -21,7 +22,7 @@ const worker = {
 
     const response = await vinextHandler.fetch(request, env, ctx);
     // Worker Preview URLs are public; keep duplicate pages out of search indexes.
-    if (new URL(request.url).hostname.endsWith(".workers.dev")) {
+    if (env.VITNI_PREVIEW === "true" || new URL(request.url).hostname.endsWith(".workers.dev")) {
       const headers = new Headers(response.headers);
       headers.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(response.body, {
