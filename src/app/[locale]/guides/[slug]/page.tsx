@@ -165,8 +165,27 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
         </div>
       </section>
 
+      <nav className="guide-jump-links" aria-label={locale === "fr" ? "Navigation du guide" : "Guide navigation"}>
+        <a href="#guide-safety">{t("safetyFirst")}</a>
+        {!!guide.tools.length && <a href="#guide-tools">{t("tools")}</a>}
+        {!!guide.parts.length && <a href="#guide-parts">{t("parts")}</a>}
+        <a href="#steps-title">{t("repairSteps")}</a>
+        {!!researchSources.length && <a href="#guide-sources">{t("researchSources")}</a>}
+      </nav>
       <div className="guide-detail-layout">
-        <section aria-labelledby="steps-title" className="guide-detail-main">
+        <div className="guide-detail-main">
+          <section className="guide-aside-card guide-before-steps" aria-labelledby="guide-safety-title" id="guide-safety">
+            <p className="eyebrow">{t("beforeBegin")}</p>
+            <h2 id="guide-safety-title">
+              <ShieldCheck aria-hidden="true" /> {t("safetyFirst")}
+            </h2>
+            <p lang={contentLocale}>{guide.safetyNotes || t("fallbackSafety")}</p>
+            <div className="vitni-aside">
+              <Image alt="" aria-hidden="true" height={80} src="/images/vitni.svg" width={76} />
+              <p>{t("vitniSafety")}</p>
+            </div>
+          </section>
+          <section aria-labelledby="steps-title">
           <div className="guide-detail-section-heading">
             <p className="eyebrow">{t("stepsEyebrow")}</p>
             <h2 id="steps-title">{t("repairSteps")}</h2>
@@ -179,21 +198,11 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
             steps={guide.steps}
             title={guide.title}
           />
-        </section>
+          </section>
+        </div>
         <aside className="guide-detail-aside">
-          <div className="guide-aside-card">
-            <p className="eyebrow">{t("beforeBegin")}</p>
-            <h2>
-              <ShieldCheck aria-hidden="true" /> {t("safetyFirst")}
-            </h2>
-            <p lang={contentLocale}>{guide.safetyNotes || t("fallbackSafety")}</p>
-            <div className="vitni-aside">
-              <Image alt="" aria-hidden="true" height={80} src="/images/vitni.svg" width={76} />
-              <p>{t("vitniSafety")}</p>
-            </div>
-          </div>
           {!!guide.tools.length && (
-            <div className="guide-aside-card">
+            <div className="guide-aside-card" id="guide-tools">
               <h2>
                 <Wrench aria-hidden="true" /> {t("tools")}
               </h2>
@@ -213,7 +222,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
             </div>
           )}
           {!!guide.parts.length && (
-            <div className="guide-aside-card">
+            <div className="guide-aside-card" id="guide-parts">
               <h2>
                 <ShoppingBag aria-hidden="true" /> {t("parts")}
               </h2>
@@ -226,7 +235,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ lo
             </div>
           )}
           {!!researchSources.length && (
-            <div className="guide-aside-card guide-sources">
+            <div className="guide-aside-card guide-sources" id="guide-sources">
               <h2>{t("researchSources")}</h2>
               <ul>
                 {researchSources.map((source) => (
