@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t("siteTitle"),
     description: t("siteDescription"),
-    alternates: { canonical: "/", languages: { en: "/", fr: "/fr/" }, types: rssAlternate(locale) },
+    alternates: { canonical: locale === "fr" ? "/fr/" : "/", languages: { en: "/", fr: "/fr/", "x-default": "/" }, types: rssAlternate(locale) },
   };
 }
 
