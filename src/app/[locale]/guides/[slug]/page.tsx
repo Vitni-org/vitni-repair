@@ -11,7 +11,7 @@ import { SaveGuideOffline } from "@/components/save-guide-offline";
 import { PartSourcingLinks, PartSourcingNote } from "@/components/part-sourcing-links";
 import { guideArtwork } from "@/lib/guide-artwork";
 import { buttonVariants } from "@/components/ui/button";
-import { getGuide, curatedGuidePaths } from "@/lib/guide-repository";
+import { getGuide, curatedGuidePaths, hasFrenchGuideTranslation } from "@/lib/guide-repository";
 import { repairSectorByLabel } from "@/lib/repair-sectors";
 import { localizedLevel, localizedSectorLabel } from "@/lib/catalog-localization";
 import { createBreadcrumbList, createOrganization, serializeJsonLd } from "@/lib/structured-data";
@@ -28,21 +28,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "guideDetail" });
   const guide = await getGuide(slug, locale);
   if (!guide) return { title: t("guideNotFound"), robots: { index: false, follow: false } };
-  const prefix = locale === "fr" ? "/fr" : "";
   const contentLocale = guide.contentLocale || locale;
   const path = `/guides/${encodeURIComponent(guide.slug)}/`;
+  const isFrenchContent = locale === "fr" && contentLocale === "fr";
+  const canonical = isFrenchContent ? `/fr${path}` : path;
+  const hasFrench = locale === "fr" ? isFrenchContent : await hasFrenchGuideTranslation(guide.slug);
   return {
     title: t("metaTitle", { title: guide.title }),
     description: guide.desc,
     category: localizedSectorLabel(guide.sector, locale),
     alternates: {
-      canonical: path,
-      languages: { en: path, fr: `/fr${path}` },
+      canonical,
+      languages: hasFrench ? { en: path, fr: `/fr${path}`, "x-default": path } : { en: path, "x-default": path },
       types: rssAlternate(locale),
     },
     openGraph: {
       type: "article",
-      url: `${prefix}${path}`,
+      url: canonical,
       title: guide.title,
       description: guide.desc,
       locale: contentLocale === "fr" ? "fr_FR" : "en_GB",
