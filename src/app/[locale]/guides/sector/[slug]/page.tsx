@@ -33,8 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title,
     description,
     alternates: {
-      canonical: path,
-      languages: { en: path, fr: `/fr${path}` },
+      canonical: `${prefix}${path}`,
+      languages: { en: path, fr: `/fr${path}`, "x-default": path },
       types: rssAlternate(locale),
     },
     openGraph: {
