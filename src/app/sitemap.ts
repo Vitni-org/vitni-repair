@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getStoryEntries } from "@/lib/content";
+import { getCuratedGuide, getStoryEntries } from "@/lib/content";
 import { curatedGuidePaths, searchGuides } from "@/lib/guide-repository";
 import { repairSectors } from "@/lib/repair-sectors";
 import { learningGuides } from "@/lib/learning-guides";
@@ -13,12 +13,20 @@ const languages = (path: string) => ({
   fr: `${base}/fr${path}`,
   "x-default": `${base}${path}`,
 });
-const canonicalEntry = (path: string, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"], priority: number) => ({
-  url: `${base}${path}`,
-  changeFrequency,
-  priority,
-  alternates: { languages: languages(path) },
-});
+const canonicalEntries = (
+  path: string,
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
+  priority: number,
+  hasFrench = true,
+): MetadataRoute.Sitemap => {
+  const entry = {
+    url: `${base}${path}`,
+    changeFrequency,
+    priority,
+    alternates: { languages: hasFrench ? languages(path) : { en: `${base}${path}`, "x-default": `${base}${path}` } },
+  };
+  return hasFrench ? [entry, { ...entry, url: languages(path).fr }] : [entry];
+};
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const guideSlugs = new Set(
@@ -26,12 +34,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((path) => path.split("/")[2])
       .filter(Boolean),
   );
+  const frenchGuideSlugs = new Set([...guideSlugs].filter((slug) => getCuratedGuide(slug, "fr")?.contentLocale === "fr"));
   try {
     let cursor: string | null = null;
     let pages = 0;
     do {
-      const page = await searchGuides({ limit: 24, cursor, locale: "en" });
-      for (const guide of page.items) if (guide.slug && guide.visibility === "public") guideSlugs.add(guide.slug);
+      const page = await searchGuides({ limit: 24, cursor, locale: "fr" });
+      for (const guide of page.items) {
+        if (!guide.slug || guide.visibility !== "public") continue;
+        guideSlugs.add(guide.slug);
+        if (guide.contentLocale === "fr") frenchGuideSlugs.add(guide.slug);
+      }
       cursor = page.nextCursor;
       pages += 1;
     } while (cursor && pages < 40);
@@ -47,16 +60,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/repair-safety/", frequency: "yearly" as const, priority: 0.55 },
     ...repairSectors.map(({ slug }) => ({ path: `/guides/sector/${slug}/`, frequency: "weekly" as const, priority: 0.7 })),
   ];
-  const staticPages = staticPaths.map(({ path, frequency, priority }) => canonicalEntry(path, frequency, priority));
+  const staticPages = staticPaths.flatMap(({ path, frequency, priority }) => canonicalEntries(path, frequency, priority));
   const learningPages = learningGuides.flatMap(({ slug, datePublished }) => {
     const path = `/learn/${slug}/`;
-    const entry = {
-      ...canonicalEntry(path, "yearly", 0.7),
+    return canonicalEntries(path, "yearly", 0.7).map((entry) => ({
+      ...entry,
       ...(datePublished ? { lastModified: datePublished } : {}),
-    };
-    return [entry, { ...entry, url: languages(path).fr }];
+    }));
   });
-  const guidePages = [...guideSlugs].map((slug) => canonicalEntry(`/guides/${encodeURIComponent(slug)}/`, "monthly", 0.7));
-  const storyPages = getStoryEntries().map(({ id }) => canonicalEntry(`/stories/${id}/`, "yearly", 0.55));
+  const guidePages = [...guideSlugs].flatMap((slug) => canonicalEntries(`/guides/${encodeURIComponent(slug)}/`, "monthly", 0.7, frenchGuideSlugs.has(slug)));
+  const storyPages = getStoryEntries().flatMap(({ id }) => canonicalEntries(`/stories/${id}/`, "yearly", 0.55));
   return [...staticPages, ...learningPages, ...guidePages, ...storyPages];
 }
